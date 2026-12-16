@@ -393,7 +393,7 @@ html{scroll-padding-top:120px}
 
 <div id="tab-l">
 <section class="wrap money">
-  <div class="mrow"><h2 data-i="spent"></h2><strong id="tot"></strong><span class="usd" id="usd"></span><span><span data-i="paidw"></span> <b id="paid"></b></span><span><span data-i="planw"></span> <b id="plan"></b></span><span><span data-i="per1k"></span> <b id="p1k"></b></span></div>
+  <div class="mrow"><h2 data-i="spent"></h2><strong id="tot"></strong><span><span data-i="paidw"></span> <b id="paid"></b></span><span><span data-i="planw"></span> <b id="plan"></b></span><span><span data-i="per1k"></span> <b id="p1k"></b></span></div>
   <div class="ruler" id="ruler" aria-hidden="true"></div>
   <div class="legend" id="legend"></div>
   <div class="chart" id="chart"></div>
@@ -843,7 +843,6 @@ function render(){
 function renderCarGal(){
   const a=S.gal.car||[];
   $('#cargal').innerHTML=a.length?`<div class="bigg">${a.map(g=>`<button type="button" class="th" data-gv="${esc(g.k)}" data-gc="car"><img data-gk="${esc(g.k)}" alt="${esc(gcap(g))}"><span>${esc(gcap(g))}</span></button>`).join('')}</div>`:`<p class="m" style="padding:6px 10px">${t('gal_empty')}</p>`;
-  $('#usd').textContent=L!=='en'&&fxKnown()?'≈ '+(tot/100*fxRate()).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}):'';
   loadThumbs();heroSync();
 }
 const ptitle=p=>L==='fr'&&p.tf?p.tf:L==='en'&&p.te?p.te:p.t;

@@ -1,5 +1,5 @@
 /* Пассатік: офлайн-кеш. Змінюй VERSION при кожному релізі, щоб оновити кеш. */
-const VERSION = 'passatik-v10-0';
+const VERSION = 'passatik-v10-1';
 const CORE = ['./', 'index.html', 'manifest.json', 'icons/logo.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'fonts/manrope-cyrillic-wght-normal.woff2', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/jetbrains-mono-cyrillic-wght-normal.woff2', 'fonts/jetbrains-mono-latin-wght-normal.woff2'];
 
 self.addEventListener('install', e => {
