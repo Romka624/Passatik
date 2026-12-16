@@ -342,13 +342,27 @@ html{scroll-padding-top:120px}
 @keyframes sun{from{transform:translateY(0)}to{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.slide svg .sun{animation:none}.tabsx .ind,.dots button::before{transition:none}}
 
+/* ===== v11: п'ять вкладок ===== */
+.tabc{padding-top:22px}
+#tab-l.tabc{padding-top:8px}
+.cols1{padding-bottom:30px}.cols1 .side:first-child{margin-top:0}
+.tabsx{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+.tabsx::-webkit-scrollbar{display:none}
+.tabsx button{flex:1 0 auto;padding:10px 16px}
+@media (min-width:720px){.tabsx{min-width:0}}
+.subh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0;padding:11px 16px 6px;background:color-mix(in srgb,var(--accent) 9%,transparent);font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.subh b{font-weight:700;letter-spacing:0}
+.noart{font-style:italic;opacity:.8}
+#svparts .grp:first-child{margin-top:4px}
+.art{flex-wrap:wrap;max-width:100%}.av{white-space:nowrap}
+
 </style>
 </head>
 <body>
 <header class="top" id="top">
   <div class="wrap topin">
     <div class="brandl"><img src="icons/logo.png" alt="Volkswagen"><span>Passat</span></div>
-    <div class="tabsx" id="tabs" role="group" aria-label="Sections"><i class="ind nt" aria-hidden="true"></i><button type="button" data-tab="l" aria-pressed="true" data-i="tab_l"></button><button type="button" data-tab="p" aria-pressed="false" data-i="tab_p"></button><button type="button" data-tab="g" aria-pressed="false" data-i="tab_g"></button></div>
+    <div class="tabsx" id="tabs" role="group" aria-label="Sections"><i class="ind nt" aria-hidden="true"></i><button type="button" data-tab="l" aria-pressed="true" data-i="tab_l"></button><button type="button" data-tab="e" aria-pressed="false" data-i="tab_e"></button><button type="button" data-tab="s" aria-pressed="false" data-i="tab_s"></button><button type="button" data-tab="p" aria-pressed="false" data-i="tab_p"></button><button type="button" data-tab="g" aria-pressed="false" data-i="tab_g"></button></div>
     <button class="tbtn" id="theme" type="button" data-al="theme"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
   </div>
 </header>
@@ -364,7 +378,7 @@ html{scroll-padding-top:120px}
   <div class="dots" id="dots"></div>
   <div class="hctl"><label class="gl" for="pf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span data-i="addph"></span></label><input class="sr" id="pf" type="file" accept="image/*"><button class="gl" id="phx" type="button" data-al="phrm" hidden>✕</button></div>
 </section>
-<section class="wrap dashw" id="dashw"><div class="dash">
+<section class="wrap dashw" id="dashw" data-tabs="l"><div class="dash">
     <div class="bandin">
       <div>
         <div class="odo" id="odo" role="img" aria-label="Odometer"></div><span class="u" data-i="odoLbl"></span>
@@ -390,44 +404,46 @@ html{scroll-padding-top:120px}
 <div class="warn" id="warn" hidden data-i="warn"></div>
 <div class="warn bkb" id="bk" hidden role="status"><span id="bkt"></span> <button class="btn sec sm" id="bkgo" type="button" data-i="bk_go"></button> <button class="btn sec sm" id="bkx" type="button" data-i="bk_later"></button></div>
 
-<div id="tab-l">
-<section class="wrap money">
-  <div class="mrow"><h2 data-i="spent"></h2><strong id="tot"></strong><span><span data-i="paidw"></span> <b id="paid"></b></span><span><span data-i="planw"></span> <b id="plan"></b></span><span><span data-i="per1k"></span> <b id="p1k"></b></span></div>
-  <div class="ruler" id="ruler" aria-hidden="true"></div>
-  <div class="legend" id="legend"></div>
-  <div class="chart" id="chart"></div>
-</section>
-
-<div class="wrap cols">
-  <main>
-    <div class="tools">
-      <input type="search" id="q" data-ph="q" data-al="q">
-      <div class="seg" id="seg"><button type="button" data-s="all" aria-pressed="true" data-i="segAll"></button><button type="button" data-s="paid" aria-pressed="false" data-i="segPaid"></button><button type="button" data-s="plan" aria-pressed="false" data-i="segPlan"></button></div>
-      <select id="sort" class="sel" data-al="sort"><option value="def" data-i="s_def"></option><option value="sum" data-i="s_sum"></option><option value="date" data-i="s_date"></option><option value="name" data-i="s_name"></option><option value="plan" data-i="s_plan"></option></select>
-      <button class="btn sec" id="all" type="button"></button>
-    </div>
-    <div id="ledger"></div>
-  </main>
-  <aside>
-    <details class="grp pass"><summary><span class="gn" data-i="pass"></span><i class="chev" aria-hidden="true"></i></summary><div id="pass"></div></details>
-    <div class="side">
+<div id="tab-l" class="tabc">
+<div class="wrap cols1">
+<div class="side">
       <h2 data-i="svch"></h2>
       <div id="svc"></div>
       <p class="m" data-i="svhint"></p>
       <button class="btn sec" id="svadd" type="button" data-i="svadd"></button>
     </div>
-    <div class="side">
+
+<details class="grp pass"><summary><span class="gn" data-i="pass"></span><i class="chev" aria-hidden="true"></i></summary><div id="pass"></div></details>
+<div class="side">
       <h2 id="todoh"></h2>
       <div id="todo"></div>
       <p><span data-i="withtxt"></span> <b id="withcar"></b></p>
       <button class="btn sec" id="csv" type="button" data-i="csv"></button>
       <button class="btn sec" id="data" type="button" data-i="data"></button>
     </div>
-  </aside>
+
 </div>
 </div>
-<section class="wrap" id="tab-p" hidden><div class="panel"><h2 data-i="pl_h"></h2><p class="ptot" id="ptot"></p><div id="plans"></div><div style="padding:10px"><button class="btn" id="pladd" type="button" data-i="pl_add"></button></div></div></section>
-<section class="wrap" id="tab-g" hidden><div class="panel"><h2 data-i="gal_h"></h2><div id="cargal"></div><p class="m" style="padding:0 10px" data-i="gal_hint"></p><div style="padding:10px"><button class="btn" type="button" data-ga="car" data-i="gal_add"></button></div></div></section>
+<div id="tab-e" class="tabc" hidden>
+<section class="wrap money">
+  <div class="mrow"><h2 data-i="spent"></h2><strong id="tot"></strong><span><span data-i="paidw"></span> <b id="paid"></b></span><span><span data-i="planw"></span> <b id="plan"></b></span><span><span data-i="per1k"></span> <b id="p1k"></b></span></div>
+  <div class="ruler" id="ruler" aria-hidden="true"></div>
+  <div class="legend" id="legend"></div>
+  <div class="chart" id="chart"></div>
+</section>
+<div class="wrap" style="padding-top:22px;padding-bottom:30px">
+<div class="tools">
+      <input type="search" id="q" data-ph="q" data-al="q">
+      <div class="seg" id="seg"><button type="button" data-s="all" aria-pressed="true" data-i="segAll"></button><button type="button" data-s="paid" aria-pressed="false" data-i="segPaid"></button><button type="button" data-s="plan" aria-pressed="false" data-i="segPlan"></button></div>
+      <select id="sort" class="sel" data-al="sort"><option value="def" data-i="s_def"></option><option value="sum" data-i="s_sum"></option><option value="date" data-i="s_date"></option><option value="name" data-i="s_name"></option><option value="plan" data-i="s_plan"></option></select>
+      <button class="btn sec" id="all" type="button"></button>
+    </div>
+    <div id="ledger"></div>
+</div>
+</div>
+<div id="tab-s" class="tabc" hidden><div class="wrap"><div class="panel"><h2 data-i="sp_h"></h2><p class="m" style="padding:0 10px 8px" data-i="sp_hint"></p><div id="svparts"></div></div></div></div>
+<section class="wrap tabc" id="tab-p" hidden><div class="panel"><h2 data-i="pl_h"></h2><p class="ptot" id="ptot"></p><div id="plans"></div><div style="padding:10px"><button class="btn" id="pladd" type="button" data-i="pl_add"></button></div></div></section>
+<section class="wrap tabc" id="tab-g" hidden><div class="panel"><h2 data-i="gal_h"></h2><div id="cargal"></div><p class="m" style="padding:0 10px" data-i="gal_hint"></p><div style="padding:10px"><button class="btn" type="button" data-ga="car" data-i="gal_add"></button></div></div></section>
 
 <nav class="bar">
   <div class="seg" id="lang" role="group" aria-label="Language"><button type="button" data-l="ua" aria-pressed="true"><svg class="fl" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#0057b7"/><rect y="8" width="24" height="8" fill="#ffd700"/></svg><b>UA</b></button><button type="button" data-l="fr" aria-pressed="false"><svg class="fl" viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#0055a4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ef4135"/></svg><b>FR</b></button><button type="button" data-l="en" aria-pressed="false"><svg class="fl" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><rect y="0.000" width="24" height="1.231" fill="#b22234"/><rect y="2.462" width="24" height="1.231" fill="#b22234"/><rect y="4.923" width="24" height="1.231" fill="#b22234"/><rect y="7.385" width="24" height="1.231" fill="#b22234"/><rect y="9.846" width="24" height="1.231" fill="#b22234"/><rect y="12.308" width="24" height="1.231" fill="#b22234"/><rect y="14.769" width="24" height="1.231" fill="#b22234"/><rect width="10" height="8.6" fill="#3c3b6e"/><circle cx="1.20" cy="1.20" r=".42" fill="#fff"/><circle cx="3.10" cy="1.20" r=".42" fill="#fff"/><circle cx="5.00" cy="1.20" r=".42" fill="#fff"/><circle cx="6.90" cy="1.20" r=".42" fill="#fff"/><circle cx="8.80" cy="1.20" r=".42" fill="#fff"/><circle cx="1.20" cy="2.90" r=".42" fill="#fff"/><circle cx="3.10" cy="2.90" r=".42" fill="#fff"/><circle cx="5.00" cy="2.90" r=".42" fill="#fff"/><circle cx="6.90" cy="2.90" r=".42" fill="#fff"/><circle cx="8.80" cy="2.90" r=".42" fill="#fff"/><circle cx="1.20" cy="4.60" r=".42" fill="#fff"/><circle cx="3.10" cy="4.60" r=".42" fill="#fff"/><circle cx="5.00" cy="4.60" r=".42" fill="#fff"/><circle cx="6.90" cy="4.60" r=".42" fill="#fff"/><circle cx="8.80" cy="4.60" r=".42" fill="#fff"/><circle cx="1.20" cy="6.30" r=".42" fill="#fff"/><circle cx="3.10" cy="6.30" r=".42" fill="#fff"/><circle cx="5.00" cy="6.30" r=".42" fill="#fff"/><circle cx="6.90" cy="6.30" r=".42" fill="#fff"/><circle cx="8.80" cy="6.30" r=".42" fill="#fff"/></svg><b>EN</b></button></div>
@@ -801,7 +817,7 @@ function chart(){
     return `<li><span class="bv" aria-hidden="true">${Math.round((o.p+o.l)/100*FX())}</span><span class="bc"><i class="bp" style="height:${hh(o.p)}px"></i><i class="bl" style="height:${hh(o.l)}px"></i></span><span class="bm" aria-hidden="true">${mm}.${yy.slice(2)}</span><span class="sr">${mm}.${yy}: ${t('chart_paid')} ${eur(o.p)}, ${t('chart_plan')} ${eur(o.l)}</span></li>`}).join('')}</ul><p class="m key"><span class="sw kp"></span>${t('chart_paid')} <span class="sw kl"></span>${t('chart_plan')}</p>${note}`;
 }
 const meta=x=>{const m=[N0(x),x.sh,x.iv&&'№ '+x.iv,x.wr&&(t('war')+x.wr+' '+t('mo')),x.d&&fd(x.d),x.k&&km(x.k)].filter(Boolean);return m.length?`<span class="m">${esc(m.join(', '))}</span>`:''};
-const row=x=>`<div class="row"><button class="st${x.p?' ok':''}" type="button" data-t="${x.id}" aria-label="${x.p?t('okA'):t('plA')}"></button><div class="body"><span class="t">${esc(T0(x))}</span>${x.ar?`<span class="art"><span class="av">${esc(x.ar)}</span><button type="button" class="cp" data-cp="${esc(x.ar)}">${t('copy')}</button></span>`:''}${meta(x)}</div><span class="am${x.p?'':' pl'}" data-cnt="a${x.id}" data-v="${x.a}">${eur(x.a)}</span>${x.att?`<button class="ed" type="button" data-a="${esc(x.att)}" aria-label="${t('attopen')}: ${esc(T0(x))}" title="${t('attopen')}">📎</button>`:'<span></span>'}<button class="ed" type="button" data-e="${x.id}" aria-label="${t('edit')}${esc(T0(x))}">✎</button></div>`;
+const row=(x,na)=>`<div class="row"><button class="st${x.p?' ok':''}" type="button" data-t="${x.id}" aria-label="${x.p?t('okA'):t('plA')}"></button><div class="body"><span class="t">${esc(T0(x))}</span>${x.ar?`<span class="art"><span class="av">${esc(x.ar)}</span><button type="button" class="cp" data-cp="${esc(x.ar)}">${t('copy')}</button></span>`:(na?`<span class="m noart">${t('noart')}</span>`:'')}${meta(x)}</div><span class="am${x.p?'':' pl'}" data-cnt="a${x.id}" data-v="${x.a}">${eur(x.a)}</span>${x.att?`<button class="ed" type="button" data-a="${esc(x.att)}" aria-label="${t('attopen')}: ${esc(T0(x))}" title="${t('attopen')}">📎</button>`:'<span></span>'}<button class="ed" type="button" data-e="${x.id}" aria-label="${t('edit')}${esc(T0(x))}">✎</button></div>`;
 const gcap=g=>L==='fr'&&g.cf?g.cf:L==='en'&&g.ce?g.ce:g.c;
 const galHtml=c=>{const a=S.gal[c]||[];return a.length?`<div class="gal">${a.map(g=>`<button type="button" class="th" data-gv="${esc(g.k)}" data-gc="${c}"><img data-gk="${esc(g.k)}" alt="${esc(gcap(g))}"><span>${esc(gcap(g))}</span></button>`).join('')}</div>`:''};
 const urlC=new Map();
@@ -828,7 +844,7 @@ function render(){
   let h='';
   for(const c of CATS){
     const rows=sortRows(S.r.filter(x=>x.c===c[0]&&ok(x)));
-    if(rows.length){const gs=rows.reduce((s,x)=>s+x.a,0);h+=`<details class="grp" data-g="${c[0]}"${open.has(c[0])||q||flt.c?' open':''}><summary><span class="gn">${cn(c)}</span><span class="gc">${rows.length}</span><span class="gs" data-cnt="g${c[0]}" data-v="${gs}">${eur(gs)}</span><i class="chev" aria-hidden="true"></i></summary>${rows.map(row).join('')}${galHtml(c[0])}<div class="gf"><button type="button" class="btn sec sm" data-ga="${c[0]}">${t('gphoto')}</button><button type="button" class="btn sec sm" data-cpg="${c[0]}">${t('cpsec')}</button></div></details>`}
+    if(rows.length){const gs=rows.reduce((s,x)=>s+x.a,0);h+=`<details class="grp" data-g="${c[0]}"${open.has(c[0])||q||flt.c?' open':''}><summary><span class="gn">${cn(c)}</span><span class="gc">${rows.length}</span><span class="gs" data-cnt="g${c[0]}" data-v="${gs}">${eur(gs)}</span><i class="chev" aria-hidden="true"></i></summary>${rows.map(x=>row(x)).join('')}${galHtml(c[0])}<div class="gf"><button type="button" class="btn sec sm" data-ga="${c[0]}">${t('gphoto')}</button><button type="button" class="btn sec sm" data-cpg="${c[0]}">${t('cpsec')}</button></div></details>`}
   }
   $('#ledger').innerHTML=h||`<p class="empty">${t('empty')}</p>`;
   loadThumbs();
@@ -837,8 +853,43 @@ function render(){
   const left=TODO.filter((_,i)=>!S.todo.includes(i)).length;
   $('#todoh').textContent=left?`${t('todoh')} (${left})`:t('todoDone');
   $('#todo').innerHTML=TODO.map((x,i)=>{const d=S.todo.includes(i);return `<label class="${d?'done':''}"><input type="checkbox" data-o="${i}"${d?' checked':''}><span>${esc(L==='fr'?x[1]:L==='en'?TODO_EN[i]:x[0])}</span></label>`}).join('');
-  renderSvc();bkCheck();renderPlans();renderCarGal();
+  renderSvc();bkCheck();renderPlans();renderCarGal();renderParts();
 }
+
+/* ---------- Обслуговування: замінені деталі за категоріями ---------- */
+const SUBS={oil:['Масло та 4 фільтри','Huile et 4 filtres','Oil and 4 filters'],tim:['ГРМ, помпа, ремені','Distribution, pompe, courroies','Timing, pump, belts'],cool:['Охолодження','Refroidissement','Cooling'],seal:['Сальники й ущільнення','Joints et étanchéité','Seals and gaskets'],glow:['Свічки розжарювання','Bougies de préchauffage','Glow plugs'],eoth:['Інше по двигуну','Autres pièces moteur','Other engine parts'],
+ sh:['Амортизатори, пильники, відбійники','Amortisseurs, soufflets, butées','Shock absorbers, boots, bump stops'],arm:['Ричаги та стійки стабілізатора','Bras et biellettes','Control arms and stabilizer links'],soth:['Інше по підвісці','Autres pièces de suspension','Other suspension parts'],
+ lh:['Фари та протитуманки','Phares et antibrouillards','Headlights and fog lights'],lp:['Габарити','Veilleuses','Parking lights'],lc:['Салон і двері','Habitacle et portes','Interior and doors'],
+ acb:['Акумулятор','Batterie','Battery'],cam:['Відеореєстратор','Caméra embarquée','Dashcam'],trk:['Трекер','Traceur','Tracker'],toth:['Інша електроніка','Autre électronique','Other electronics'],
+ wip:['Двірники','Essuie-glaces','Wipers'],tint:['Тонування','Teintage','Window tint'],aoth:['Аксесуари','Accessoires','Accessories']};
+const SPG=[['eng',['Двигун','Moteur','Engine'],[['cool',/термостат|антифриз|thermostat|antigel|antifreeze|coolant/i],['tim',/ГРМ|ремін|натягув|помп|courroie|distribution|pompe|belt|timing|pump|tensioner/i],['seal',/сальник|фланець|герметик|прокладк|joint|flasque|pâte|gasket|seal|flange/i],['glow',/свічк|bougie|glow/i],['oil',/масл|MOTUL|фільтр|huile|filtre|oil|filter/i]],'eoth'],
+ ['sus',['Підвіска','Suspension','Suspension'],[['arm',/ричаг|стійк|стабіліз|bras|biellette|arm\b|link/i],['sh',/амортиз|пильник|відбійн|soufflet|butée|amortisseur|shock|boot|bump/i]],'soth'],
+ ['tech',['Електроніка та АКБ','Électronique et batterie','Electronics and battery'],[['acb',/VARTA|АКБ|акумулятор|batter/i],['cam',/реєстратор|dashcam|caméra|70mai/i],['trk',/AirTag|трекер|traceur|tracker/i]],'toth'],
+ ['light',['Освітлення','Éclairage','Lighting'],[['lc',/двер|салон|interior|habitacle|porte|door/i],['lp',/габарит|W5W|veilleuse|parking/i]],'lh'],
+ ['acc',['Двірники й аксесуари','Essuie-glaces et accessoires','Wipers and accessories'],[['wip',/двірник|essuie|wiper|balai/i],['tint',/тонув|teint|tint/i]],'aoth']];
+const LI=()=>L==='fr'?1:L==='en'?2:0;
+function renderParts(){
+  const el=$('#svparts');if(!el)return;
+  let h='',any=false;
+  for(const [cat,nm,rules,def] of SPG){
+    const items=S.r.filter(x=>x.c===cat&&!/достав|livraison|delivery/i.test(x.t+' '+(x.tf||'')+' '+(x.te||'')));
+    if(!items.length)continue;any=true;
+    const by={};
+    for(const x of items){const txt=x.t+' '+(x.tf||'')+' '+(x.te||'');const r=rules.find(q=>q[1].test(txt));(by[r?r[0]:def]=by[r?r[0]:def]||[]).push(x)}
+    const order=rules.map(q=>q[0]).concat(def).filter(k=>by[k]);
+    const key='sp_'+cat,sum=items.reduce((s,x)=>s+x.a,0);
+    h+=`<details class="grp" data-g="${key}"${open.has(key)?' open':''}><summary><span class="gn">${nm[LI()]}</span><span class="gc">${items.length}</span><span class="gs">${eur(sum)}</span><i class="chev" aria-hidden="true"></i></summary>`+
+      order.map(k=>{const rs=by[k].slice().sort((p,q)=>(q.d||'').localeCompare(p.d||''));return `<h3 class="subh"><span>${SUBS[k][LI()]}</span><b>${rs.length}</b></h3>${rs.map(x=>row(x,1)).join('')}`}).join('')+`</details>`;
+  }
+  el.innerHTML=h||`<p class="empty" style="padding:10px">${t('sp_empty')}</p>`;
+}
+$('#svparts').addEventListener('click',e=>{
+  const s=e.target.closest('[data-t]'),b=e.target.closest('[data-e]'),a=e.target.closest('[data-a]');
+  if(s){const x=S.r.find(r=>r.id==s.dataset.t);if(x){x.p=!x.p;save();render()}}
+  else if(a)openAtt(a.dataset.a);
+  else if(b)openEd(Number(b.dataset.e));
+});
+$('#svparts').addEventListener('toggle',e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){if(e.target.open)open.add(g);else open.delete(g)}},true);
 function renderCarGal(){
   const a=S.gal.car||[];
   $('#cargal').innerHTML=a.length?`<div class="bigg">${a.map(g=>`<button type="button" class="th" data-gv="${esc(g.k)}" data-gc="car"><img data-gk="${esc(g.k)}" alt="${esc(gcap(g))}"><span>${esc(gcap(g))}</span></button>`).join('')}</div>`:`<p class="m" style="padding:6px 10px">${t('gal_empty')}</p>`;
@@ -1208,25 +1259,29 @@ $('#pf2').addEventListener('submit',e=>{
   save();$('#pd').close();renderPlans();
 });
 let TAB='l';try{TAB=localStorage.getItem('pasatik-tab')||'l'}catch(e){}
+const TABS=['l','e','s','p','g'];
 function setTab(n){
-  if(!['l','p','g'].includes(n))n='l';TAB=n;try{localStorage.setItem('pasatik-tab',n)}catch(e){}
-  ['l','p','g'].forEach(k=>{$('#tab-'+k).hidden=k!==n});
+  if(!TABS.includes(n))n='l';TAB=n;try{localStorage.setItem('pasatik-tab',n)}catch(e){}
+  TABS.forEach(k=>{$('#tab-'+k).hidden=k!==n});
+  $('#dashw').hidden=n!=='l';
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===n));
   tabInd();
 }
 function tabInd(){
   const b=document.querySelector('#tabs button[aria-pressed=true]'),i=document.querySelector('#tabs .ind');if(!b||!i||!b.offsetWidth)return;
   i.style.setProperty('--x',b.offsetLeft+'px');i.style.setProperty('--w',b.offsetWidth+'px');
+  const bar=$('#tabs');bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:i.classList.contains('nt')||RM()?'auto':'smooth'});
   if(i.classList.contains('nt'))requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.remove('nt')));
 }
 $('#tabs').addEventListener('click',e=>{
-  const b=e.target.closest('[data-tab]');if(!b||b.dataset.tab===TAB)return;
+  const b=e.target.closest('[data-tab]');if(!b)return;
   setTab(b.dataset.tab);
-  const d=$('#dashw'),end=d.offsetTop+d.offsetHeight;
-  if(scrollY>end)scrollTo({top:end,behavior:RM()?'auto':'smooth'});
+  const el=TAB==='l'?$('#dashw'):$('#tab-'+TAB),y=el.getBoundingClientRect().top+scrollY-$('#top').offsetHeight-10;
+  scrollTo({top:Math.max(0,y),behavior:RM()?'auto':'smooth'});
 });
 addEventListener('scroll',()=>{$('#top').classList.toggle('solid',scrollY>40)},{passive:true});
 $('#tab-g').addEventListener('click',e=>{const gv=e.target.closest('[data-gv]'),ga=e.target.closest('[data-ga]');if(gv)showGal(gv.dataset.gc,gv.dataset.gv);else if(ga)openGd(ga.dataset.ga)});
+Object.assign(T.ua,{tab_e:'Витрати',tab_s:'Обслуговування',noart:'артикул не вказано',sp_h:'Замінені деталі',sp_hint:'Усе, що встановлено на авто, за категоріями. Артикули можна скопіювати, вони беруться з вкладки «Витрати».',sp_empty:'Поки немає деталей.'});Object.assign(T.fr,{tab_e:'Dépenses',tab_s:'Entretien',noart:'référence non indiquée',sp_h:'Pièces remplacées',sp_hint:'Tout ce qui est monté sur la voiture, par catégorie. Les références se copient, elles viennent de l’onglet « Dépenses ».',sp_empty:'Pas encore de pièces.'});Object.assign(T.en,{tab_e:'Expenses',tab_s:'Maintenance',noart:'no part number',sp_h:'Replaced parts',sp_hint:'Everything fitted to the car, by category. Part numbers can be copied; they come from the Expenses tab.',sp_empty:'No parts yet.'});
 Object.assign(T.ua,{hero_sub:'Бортжурнал: пробіг, масло, витрати',addph:'Додати фото',prevp:'Попереднє фото',nextp:'Наступне фото',phrm:'Видалити це фото',hero_al:'Фото авто',fx_auto:'Автокурс євро → долар',fx_asof:'станом на',fx_wait:'Курс ще не завантажено',fx_off:'немає зв’язку, беру збережений курс',fx_ref:'Оновити курс'});Object.assign(T.fr,{hero_sub:'Carnet de bord : kilométrage, vidange, dépenses',addph:'Ajouter une photo',prevp:'Photo précédente',nextp:'Photo suivante',phrm:'Supprimer cette photo',hero_al:'Photos de la voiture',fx_auto:'Taux auto euro → dollar',fx_asof:'au',fx_wait:'Taux pas encore chargé',fx_off:'hors ligne, taux enregistré',fx_ref:'Actualiser le taux'});Object.assign(T.en,{hero_sub:'Logbook: mileage, oil, expenses',addph:'Add photo',prevp:'Previous photo',nextp:'Next photo',phrm:'Delete this photo',hero_al:'Car photos',fx_auto:'Auto rate euro → dollar',fx_asof:'as of',fx_wait:'Rate not loaded yet',fx_off:'offline, using saved rate',fx_ref:'Refresh rate'});
 Object.assign(T.ua,{impf:'Імпорт з файлу'});Object.assign(T.fr,{impf:'Importer un fichier'});Object.assign(T.en,{impf:'Import from file'});
 Object.assign(T.ua,{d_text:'Збережи файл-копію (він піде в «Файли» або надішли собі). Щоб відновити журнал, натисни «Імпорт з файлу» й обери цей файл. Фото й фактури в копію не входять.'});
