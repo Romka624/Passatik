@@ -295,8 +295,8 @@ html{scroll-padding-top:120px}
 .slide img,.slide svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .slide img{opacity:0;transition:opacity .5s}.slide img[src]{opacity:1}
 .shade2{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,24,.72) 0,rgba(6,10,24,.28) 34%,rgba(6,10,24,0) 52%,rgba(6,10,24,.5) 100%)}
-.heroin{position:relative;z-index:2;pointer-events:none;text-align:center;padding-top:clamp(128px,34vw,176px)}
-.kick{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.heroin{position:relative;z-index:2;pointer-events:none;text-align:center;padding-top:134px}@media(min-width:720px){.heroin{padding-top:110px}}@media(max-width:480px){.kick{font-size:.6rem;letter-spacing:.03em;white-space:nowrap}}
+.kick{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .hero h1{font-size:clamp(3rem,15.5vw,6rem);font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 10px;text-shadow:0 2px 22px rgba(0,0,0,.55)}
 .hsub{font-size:1.05rem;font-weight:600;opacity:.95;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .nv{position:absolute;z-index:3;top:50%;margin-top:-26px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(10,18,34,.5);border:1px solid rgba(255,255,255,.3);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .2s var(--ease),background-color .2s}
@@ -347,7 +347,7 @@ html{scroll-padding-top:120px}
 <body>
 <header class="top" id="top">
   <div class="wrap topin">
-    <div class="brandl"><img src="icons/logo.png" alt="Volkswagen"><span>Пассатік</span></div>
+    <div class="brandl"><img src="icons/logo.png" alt="Volkswagen"><span>Passat</span></div>
     <div class="tabsx" id="tabs" role="group" aria-label="Sections"><i class="ind nt" aria-hidden="true"></i><button type="button" data-tab="l" aria-pressed="true" data-i="tab_l"></button><button type="button" data-tab="p" aria-pressed="false" data-i="tab_p"></button><button type="button" data-tab="g" aria-pressed="false" data-i="tab_g"></button></div>
     <button class="tbtn" id="theme" type="button" data-al="theme"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
   </div>
@@ -356,10 +356,9 @@ html{scroll-padding-top:120px}
   <div class="track" id="track" tabindex="0"></div>
   <div class="shade2"></div>
   <div class="heroin wrap">
-    <p class="kick">Passat B7 Variant · 2012 · 1.6 TDI</p>
+    <p class="kick">Volkswagen Passat B7 Variant · 2012 · 1.6 TDI</p>
     <h1>Пассатік</h1>
-    <p class="hsub" data-i="hero_sub"></p>
-  </div>
+      </div>
   <button class="nv prev" id="hprev" type="button" data-al="prevp" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="nv next" id="hnext" type="button" data-al="nextp" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="dots" id="dots"></div>
