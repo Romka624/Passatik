@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пассатік, бортжурнал</title>
+<meta name="description" content="Бортжурнал Volkswagen Passat B7 Variant 2012 1.6 TDI: пробіг, масло, витрати, запчастини">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Пассатік">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap">
+<style>
+:root{--money:#1a7f37;--bg:#f2f3f5;--panel:#fff;--ink:#1c2430;--muted:#667085;--line:#dcdfe5;--band:#1f3a5f;--bandink:#f5f7fa;--sticker:#f4c542;--stickerink:#2a2108;--paid:#2b7a4b;--plan:#b45f06;--focus:#1a56db;--accent:#1f3a5f;--onaccent:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--money:#5cc189;--bg:#111418;--panel:#1a1f26;--ink:#e8ebf0;--muted:#98a2b3;--line:#2a313b;--band:#16273f;--paid:#5cc189;--plan:#f0a04b;--focus:#7aa7ff;--accent:#8fb0e6;--onaccent:#0e1a2d;color-scheme:dark}}
+:root[data-theme="dark"]{--money:#5cc189;--bg:#111418;--panel:#1a1f26;--ink:#e8ebf0;--muted:#98a2b3;--line:#2a313b;--band:#16273f;--paid:#5cc189;--plan:#f0a04b;--focus:#7aa7ff;--accent:#8fb0e6;--onaccent:#0e1a2d;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Exo 2","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--band);z-index:10}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,label.ghost{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.band :focus-visible{outline-color:#a9c6ff}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+.band{position:relative;overflow:hidden;background:var(--band);color:var(--bandink);padding:18px 0 22px}
+.band.has{min-height:clamp(320px,72vw,560px)}
+.dashw{padding-top:14px}.dash{background:var(--band);color:var(--bandink);border-radius:14px;padding:18px 18px 20px}
+.dash :focus-visible{outline-color:#a9c6ff}
+.ph{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .4s}
+.ph.on{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,30,.6),rgba(8,16,30,0) 38%,rgba(8,16,30,0) 70%,rgba(8,16,30,.35))}
+.band .wrap{position:relative;z-index:2}
+.band header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:0}
+h1{font-size:1.8rem;font-weight:700;line-height:1.1}
+.band h1,.band header p{text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.brand{display:flex;gap:12px;align-items:center}.emb{width:60px;height:60px;flex:none;border-radius:50%;filter:drop-shadow(0 1px 5px rgba(0,0,0,.6))}
+.band header p{opacity:.8;font-size:.9rem;margin-top:4px}
+.hb{display:flex;gap:6px}
+.ghost{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.4);color:var(--bandink);border-radius:8px;padding:6px 12px;font-size:.9rem}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.bandin{display:grid;gap:26px}
+@media (min-width:780px){.bandin{grid-template-columns:1fr 300px;align-items:center}}
+.odo{display:flex;gap:3px;align-items:center}
+.odo span{width:clamp(26px,7vw,42px);height:clamp(40px,10.5vw,62px);display:grid;place-items:center;font:400 clamp(28px,7.6vw,44px)/1 "Share Tech Mono",ui-monospace,Consolas,monospace;background:linear-gradient(rgba(0,0,0,.62),rgba(30,30,30,.48) 49%,rgba(0,0,0,.6) 51%,rgba(0,0,0,.52));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:#f6f3ea;border-radius:4px;box-shadow:inset 0 0 0 1px #3b3b3b}
+.odo span.g{margin-left:7px}
+.u{display:inline-block;margin-top:8px;opacity:.85}
+.fields{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.fields label{display:grid;gap:4px;font-size:.85rem}
+.fields input{width:150px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:8px 10px;color:var(--bandink)}
+.sticker{background:rgba(244,197,66,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:var(--stickerink);border-radius:10px;padding:12px 16px 14px;transform:none;box-shadow:0 0 0 3px rgba(0,0,0,.15) inset,0 6px 18px rgba(0,0,0,.35)}
+.s1{font-weight:600;font-size:.88rem}
+.s2{font:400 1.9rem/1.1 "Share Tech Mono",ui-monospace,Consolas,monospace;margin:2px 0 10px}
+.pb{height:12px;border-radius:6px;background:rgba(0,0,0,.18);overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:var(--stickerink);transition:width .5s}
+.s3{margin-top:6px;font-size:.86rem}
+.money{padding-top:26px}
+.mrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
+.mrow h2{font-size:1rem;font-weight:400;color:var(--muted)}
+.mrow strong{font-size:2rem;font-weight:800;line-height:1.1;color:var(--money)}
+#paid{color:var(--money)}#plan{color:var(--plan)}
+.mrow span{color:var(--muted)}
+.mrow b{color:var(--ink);font-weight:600}
+.ruler{display:flex;gap:2px;height:14px;margin:14px 0 12px;border-radius:3px;overflow:hidden}
+.ruler i{display:block;min-width:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.88rem}
+.chip b{font-weight:700;color:var(--money)}.chip.on b{color:inherit}
+.chip.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.cols{display:grid;gap:26px;padding-top:26px;padding-bottom:30px}
+@media (min-width:900px){.cols{grid-template-columns:1fr 300px;align-items:start}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tools input[type=search]{flex:1 1 180px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{background:transparent;border:0;padding:9px 12px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--onaccent)}
+.btn{background:var(--accent);color:var(--onaccent);border:0;border-radius:8px;padding:9px 14px;font-weight:600}
+.btn.sec{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-weight:400}
+.grp{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.grp summary{display:grid;grid-template-columns:1fr auto auto 22px;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;list-style:none;font-weight:800;font-size:1.18rem;text-transform:uppercase;letter-spacing:.04em}
+.grp summary .gs{font:400 1.12rem "Share Tech Mono",ui-monospace,Consolas,monospace;font-weight:700;text-transform:none;letter-spacing:0;color:var(--money)}
+.grp summary::-webkit-details-marker{display:none}
+.pass summary{grid-template-columns:1fr 22px}
+.gc{background:var(--bg);border-radius:999px;padding:1px 9px;font-size:.82rem;font-weight:400;color:var(--muted)}
+.chev{width:10px;height:10px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg);transition:transform .2s;justify-self:center}
+.grp[open] .chev{transform:rotate(45deg)}
+.grp[open] summary{border-bottom:2px solid var(--accent)}
+.row{display:grid;grid-template-columns:34px 1fr auto 40px 40px;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:0 8px}
+.st{width:34px;height:44px;background:transparent;border:0;display:grid;place-items:center}
+.st::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--plan)}
+.st.ok::before{background:var(--paid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.4l2.3 2.2 4.7-5' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E") center/100% no-repeat;border-color:var(--paid)}
+.body{padding:9px 0;display:grid;gap:3px;min-width:0;user-select:text;-webkit-user-select:text;cursor:text}
+.t{font-weight:700;font-size:1.04rem;font-family:"Segoe UI",Roboto,system-ui,-apple-system,sans-serif;letter-spacing:.01em}
+.m{color:var(--muted);font-size:.9rem;font-weight:500}
+.am{color:var(--money);font:400 1.1rem "Share Tech Mono",ui-monospace,Consolas,monospace;font-weight:700;white-space:nowrap}
+.am.pl{color:var(--plan)}
+.art{display:inline-flex;align-items:center;gap:8px;justify-self:start;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 4px 2px 8px}
+.av{font-family:"Share Tech Mono",ui-monospace,Consolas,monospace;font-size:.95rem;user-select:all;-webkit-user-select:all}
+.cp{background:var(--accent);color:var(--onaccent);border:0;border-radius:4px;padding:2px 8px;font-size:.78rem}
+.ed{background:transparent;border:0;font-size:1.15rem;width:40px;height:44px;color:var(--muted)}
+.gf{padding:10px 16px 14px;display:flex;justify-content:flex-end}
+.sm{padding:6px 12px;font-size:.88rem}
+.pr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;padding:9px 14px;border-bottom:1px solid var(--line)}
+.pk{grid-column:1/-1;color:var(--muted);font-size:.82rem}
+.empty{padding:28px 0;color:var(--muted)}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+.side h2{font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.side label{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.side label.done span{text-decoration:line-through;color:var(--muted)}
+.side p{color:var(--muted);font-size:.9rem;margin:12px 0}
+.warn{background:var(--plan);color:#fff;padding:8px 18px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;gap:8px;justify-content:center;align-items:center;background:var(--panel);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:20;max-width:calc(100vw - 32px)}
+dialog{border:0;border-radius:14px;padding:0;background:var(--panel);color:var(--ink);width:min(520px,calc(100vw - 24px))}
+dialog::backdrop{background:rgba(5,10,20,.6)}
+dialog form{display:grid;gap:12px;padding:18px}
+dialog h2{font-size:1.2rem}
+dialog label{display:grid;gap:4px;font-size:.88rem;color:var(--muted)}
+dialog input,dialog select,dialog textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+dialog textarea{min-height:200px;font:.8rem/1.35 ui-monospace,Menlo,Consolas,monospace}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.err{color:var(--plan);font-weight:600}
+.danger{color:var(--plan);border-color:var(--plan)}
+dialog{max-height:calc(100dvh - 24px);overflow:auto}
+.pb i{transition:width .6s,background-color .6s;outline:1px solid rgba(0,0,0,.25)}
+.sel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.bkb{background:var(--band);color:var(--bandink)}
+.bkb .btn{margin-left:6px}
+.chip small{font-weight:400;opacity:.8}
+.chart{margin-top:18px}
+.chart h2{font-size:1rem;font-weight:400;color:var(--muted);margin-bottom:6px}
+.bars{list-style:none;margin:0;padding:0;display:flex;gap:6px;align-items:flex-end;overflow-x:auto}
+.bars li{position:relative;flex:1 0 34px;max-width:70px;display:grid;justify-items:center;gap:2px;font-size:.74rem}
+.bv{color:var(--muted)}
+.bc{height:110px;width:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start}
+.bp,.bl{display:block;width:100%}
+.bp,.kp{background:var(--accent)}
+.bl,.kl{background:repeating-linear-gradient(45deg,var(--plan) 0 3px,transparent 3px 6px);outline:1px solid var(--plan);outline-offset:-1px}
+.bars .bp{border-radius:0 0 2px 2px}.bars .bl{border-radius:2px 2px 0 0}
+.bm{color:var(--muted)}
+.key{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.key .sw{margin-left:8px}
+.sv{display:grid;grid-template-columns:1fr 40px 40px;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid var(--line)}
+.svt{display:grid;min-width:0}
+.svb{grid-column:1/-1;justify-self:start}
+.svb{font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);text-align:center;min-width:0;white-space:nowrap}
+.sv.ok .svb{color:var(--paid);border-color:var(--paid)}
+.sv.soon .svb,.sv.over .svb{color:var(--plan);border-color:var(--plan)}
+.sv.over .svb{background:var(--plan);color:#fff}
+.side .btn{margin:2px 4px 2px 0}
+.tabs{margin-top:18px;width:100%}.tabs button{flex:1;font-weight:700;padding:11px 8px}
+.pl{display:grid;grid-template-columns:34px 1fr auto auto 40px;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:6px 8px}
+.pl.done .t{text-decoration:line-through;color:var(--muted)}
+.pb2{font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid var(--line);margin-right:6px}
+.pb2.p3{color:#fff;background:var(--plan);border-color:var(--plan)}.pb2.p2{color:var(--plan);border-color:var(--plan)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 6px 14px;margin:18px 0 30px}
+.panel>h2{font-size:1.15rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:12px 10px 6px}
+.panel .bigg{display:flex;flex-wrap:wrap;gap:12px;padding:10px}
+.panel .bigg .th{width:170px}.panel .bigg .th img{height:130px}
+.ptot{padding:6px 10px;color:var(--muted)}.ptot b{color:var(--money);font-size:1.1rem}
+
+.gf{gap:8px;flex-wrap:wrap}
+.gal{display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+.th{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0;width:120px;overflow:hidden;text-align:left;display:grid}
+.th img{width:100%;height:90px;object-fit:cover;display:block;background:var(--line)}
+.th span{font-size:.78rem;padding:4px 7px;color:var(--muted);font-weight:500}
+@media (prefers-reduced-motion:reduce){.pb i,.chev,.ph{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="ph" id="ph"></div><div class="shade"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand"><img class="emb" src="icons/logo.png" alt="Volkswagen"><div><h1>Пассатік</h1><p>Passat B7 Variant 2012, 1.6 TDI CAYC</p></div></div>
+      <div class="hb"><label class="ghost" for="pf" data-i="photo"></label><input class="sr" id="pf" type="file" accept="image/*"><button class="ghost" id="phx" type="button" data-al="rmphoto" hidden>✕</button></div>
+    </header>
+  </div>
+</div>
+<section class="wrap dashw"><div class="dash">
+    <div class="bandin">
+      <div>
+        <div class="odo" id="odo" role="img" aria-label="Odometer"></div><span class="u" data-i="odoLbl"></span>
+        <div class="fields">
+          <label><span data-i="cur"></span><input id="cur" type="number" inputmode="numeric" min="0"></label>
+          <label><span data-i="last"></span><input id="last" type="number" inputmode="numeric" min="0"></label>
+          <label><span data-i="startkm"></span><input id="start" type="number" inputmode="numeric" min="0"></label>
+          <label id="fxw" hidden><span data-i="fx"></span><input id="fx" type="number" step="0.01" min="0.1" inputmode="decimal"></label>
+        </div>
+      </div>
+      <div class="sticker">
+        <p class="s1" data-i="next"></p>
+        <p class="s2" id="next"></p>
+        <div class="pb"><i id="bar"></i></div>
+        <p class="s3" id="left"></p>
+      </div>
+    </div>
+</div></section>
+<div class="warn" id="warn" hidden data-i="warn"></div>
+<div class="warn bkb" id="bk" hidden role="status"><span id="bkt"></span> <button class="btn sec sm" id="bkgo" type="button" data-i="bk_go"></button> <button class="btn sec sm" id="bkx" type="button" data-i="bk_later"></button></div>
+
+<div class="wrap"><div class="seg tabs" id="tabs" role="group"><button type="button" data-tab="l" aria-pressed="true" data-i="tab_l"></button><button type="button" data-tab="p" aria-pressed="false" data-i="tab_p"></button><button type="button" data-tab="g" aria-pressed="false" data-i="tab_g"></button></div></div>
+<div id="tab-l">
+<section class="wrap money">
+  <div class="mrow"><h2 data-i="spent"></h2><strong id="tot"></strong><span><span data-i="paidw"></span> <b id="paid"></b></span><span><span data-i="planw"></span> <b id="plan"></b></span><span><span data-i="per1k"></span> <b id="p1k"></b></span></div>
+  <div class="ruler" id="ruler" aria-hidden="true"></div>
+  <div class="legend" id="legend"></div>
+  <div class="chart" id="chart"></div>
+</section>
+
+<div class="wrap cols">
+  <main>
+    <div class="tools">
+      <input type="search" id="q" data-ph="q" data-al="q">
+      <div class="seg" id="seg"><button type="button" data-s="all" aria-pressed="true" data-i="segAll"></button><button type="button" data-s="paid" aria-pressed="false" data-i="segPaid"></button><button type="button" data-s="plan" aria-pressed="false" data-i="segPlan"></button></div>
+      <select id="sort" class="sel" data-al="sort"><option value="def" data-i="s_def"></option><option value="sum" data-i="s_sum"></option><option value="date" data-i="s_date"></option><option value="name" data-i="s_name"></option><option value="plan" data-i="s_plan"></option></select>
+      <button class="btn sec" id="all" type="button"></button>
+    </div>
+    <div id="ledger"></div>
+  </main>
+  <aside>
+    <details class="grp pass"><summary><span class="gn" data-i="pass"></span><i class="chev" aria-hidden="true"></i></summary><div id="pass"></div></details>
+    <div class="side">
+      <h2 data-i="svch"></h2>
+      <div id="svc"></div>
+      <p class="m" data-i="svhint"></p>
+      <button class="btn sec" id="svadd" type="button" data-i="svadd"></button>
+    </div>
+    <div class="side">
+      <h2 id="todoh"></h2>
+      <div id="todo"></div>
+      <p><span data-i="withtxt"></span> <b id="withcar"></b></p>
+      <button class="btn sec" id="csv" type="button" data-i="csv"></button>
+      <button class="btn sec" id="data" type="button" data-i="data"></button>
+    </div>
+  </aside>
+</div>
+</div>
+<section class="wrap" id="tab-p" hidden><div class="panel"><h2 data-i="pl_h"></h2><p class="ptot" id="ptot"></p><div id="plans"></div><div style="padding:10px"><button class="btn" id="pladd" type="button" data-i="pl_add"></button></div></div></section>
+<section class="wrap" id="tab-g" hidden><div class="panel"><h2 data-i="gal_h"></h2><div id="cargal"></div><p class="m" style="padding:0 10px" data-i="gal_hint"></p><div style="padding:10px"><button class="btn" type="button" data-ga="car" data-i="gal_add"></button></div></div></section>
+
+<nav class="bar">
+  <div class="seg" id="lang" role="group" aria-label="Language"><button type="button" data-l="ua" aria-pressed="true">UA</button><button type="button" data-l="fr" aria-pressed="false">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  <button class="btn sec" id="theme" type="button" data-i="theme"></button>
+  <button class="btn" id="add" type="button" data-i="add"></button>
+</nav>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<dialog id="ed"><form id="f">
+  <h2 id="fh"></h2>
+  <label><span data-i="f_title"></span><input id="ft" required maxlength="120"></label>
+  <div class="two">
+    <label><span data-i="f_amount"></span><input id="fa" inputmode="decimal" required></label>
+    <label><span data-i="f_status"></span><select id="fp"><option value="1" data-i="f_paid"></option><option value="0" data-i="f_plan"></option></select></label>
+  </div>
+  <label><span data-i="f_cat"></span><select id="fc"></select></label>
+  <div class="two">
+    <label><span data-i="f_date"></span><input id="fd" type="date"></label>
+    <label><span data-i="f_km"></span><input id="fk" type="number" inputmode="numeric" min="0"></label>
+  </div>
+  <div class="two">
+    <label><span data-i="f_shop"></span><input id="fsh" maxlength="80"></label>
+    <label><span data-i="f_inv"></span><input id="fiv" maxlength="60"></label>
+  </div>
+  <div class="two">
+    <label><span data-i="f_art"></span><input id="far" maxlength="60"></label>
+    <label><span data-i="f_war"></span><input id="fwr" type="number" inputmode="numeric" min="0" max="120"></label>
+  </div>
+  <label><span data-i="f_note"></span><input id="fn" maxlength="200"></label>
+  <div id="fattw"><label><span data-i="f_att"></span><input id="fatt" type="file" accept="image/*,application/pdf"></label>
+    <p class="m" data-i="f_atth"></p><p class="m" id="attinfo"></p><button class="btn sec sm" id="attx" type="button" data-i="attrm" hidden></button></div>
+  <p class="err" id="err" hidden></p>
+  <div class="acts"><button class="btn sec danger" id="del" type="button" hidden></button><button class="btn sec" id="cx" type="button" data-i="cancel"></button><button class="btn" type="submit" data-i="save"></button></div>
+</form></dialog>
+
+<dialog id="sd"><form id="sf">
+  <h2 id="svh"></h2>
+  <label><span data-i="sv_name"></span><input id="svn" maxlength="80"></label>
+  <div class="two"><label><span data-i="sv_ik"></span><input id="svik" type="number" inputmode="numeric" min="0"></label><label><span data-i="sv_im"></span><input id="svim" type="number" inputmode="numeric" min="0"></label></div>
+  <div class="two"><label><span data-i="sv_lk"></span><input id="svlk" type="number" inputmode="numeric" min="0"></label><label><span data-i="sv_ld"></span><input id="svld" type="date"></label></div>
+  <div class="two"><label><span data-i="sv_nk"></span><input id="svnk" type="number" inputmode="numeric" min="0"></label><label><span data-i="sv_nd"></span><input id="svnd" type="date"></label></div>
+  <p class="err" id="sverr" hidden></p>
+  <div class="acts"><button class="btn sec danger" id="svdel" type="button" hidden></button><button class="btn sec" id="svx" type="button" data-i="cancel"></button><button class="btn" type="submit" data-i="save"></button></div>
+</form></dialog>
+
+<dialog id="pd"><form id="pf2">
+  <h2 id="pdh"></h2>
+  <label><span data-i="pl_title"></span><input id="pdt" maxlength="140"></label>
+  <div class="two"><label><span id="pdal"></span><input id="pda" inputmode="decimal"></label><label><span data-i="pl_pri"></span><select id="pdp"><option value="3" data-i="pl_hi"></option><option value="2" data-i="pl_mid"></option><option value="1" data-i="pl_lo"></option></select></label></div>
+  <label><span data-i="f_cat"></span><select id="pdc"></select></label>
+  <div class="two"><label><span data-i="pl_km"></span><input id="pdk" type="number" inputmode="numeric" min="0"></label><label><span data-i="pl_date"></span><input id="pdd" type="date"></label></div>
+  <label><span data-i="f_note"></span><input id="pdn" maxlength="200"></label>
+  <p class="err" id="pderr" hidden></p>
+  <div class="acts"><button class="btn sec danger" id="pddel" type="button" hidden></button><button class="btn sec" id="pdx" type="button" data-i="cancel"></button><button class="btn" type="submit" data-i="save"></button></div>
+</form></dialog>
+
+<dialog id="gd"><form id="gf2">
+  <h2 data-i="gadd"></h2>
+  <label><span data-i="gfile"></span><input id="gfile" type="file" accept="image/*" required></label>
+  <label><span data-i="gcap"></span><input id="gcapi" maxlength="100"></label>
+  <p class="err" id="gerr" hidden></p>
+  <div class="acts"><button class="btn sec" id="gcx" type="button" data-i="cancel"></button><button class="btn" type="submit" data-i="save"></button></div>
+</form></dialog>
+
+<dialog id="pv"><form method="dialog">
+  <img id="pvimg" alt="" style="max-width:100%;max-height:70vh;margin:auto;display:block">
+  <p class="m" id="pvcap"></p>
+  <div class="acts"><button class="btn sec danger" id="pvrm" type="button" hidden></button><button class="btn sec" id="pvbg" type="button" data-i="gal_bg" hidden></button><button class="btn sec" id="pvdl" type="button" data-i="pvsave"></button><button class="btn" id="pvx" type="submit" data-i="close"></button></div>
+</form></dialog>
+
+<dialog id="dd"><form id="df" method="dialog">
+  <h2 data-i="data"></h2>
+  <p class="m" data-i="d_text"></p>
+  <textarea id="json" spellcheck="false" aria-label="JSON"></textarea>
+  <p class="err" id="derr" hidden></p>
+  <div class="acts"><button class="btn sec danger" id="reset" type="button"></button><button class="btn sec" id="cpj" type="button" data-i="cpj"></button><button class="btn sec" id="dl" type="button" data-i="dl"></button><label class="btn sec" id="impfl" data-i="impf"></label><input class="sr" id="impf" type="file" accept=".json,application/json,text/plain"><button class="btn sec" id="imp" type="button" data-i="imp"></button><button class="btn" id="dx" type="button" data-i="close"></button></div>
+</form></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY='pasatik-bortzhurnal-v7',LK='pasatik-lang',PK='pasatik-photo-v1';
+const T={
+ua:{photo:'Фото авто',rmphoto:'Прибрати фото',odoLbl:'кілометрів на одометрі',cur:'Пробіг зараз',last:'Остання заміна масла',next:'Наступна заміна масла',left:'Лишилось ',due:'Час міняти масло',over:'Прострочено на ',spent:'Витрачено на авто',paidw:'оплачено',planw:'заплановано',q:'Пошук за назвою або артикулом',segAll:'Усі',segPaid:'Оплачено',segPlan:'Заплановано',expand:'Розгорнути все',collapse:'Згорнути все',add:'Додати',theme:'Тема',pass:'Паспорт авто',todoh:'Що ще звірити',todoDone:'Усе звірено',withtxt:'Купівля авто (3 300 €) не входить у витрати. З нею разом:',data:'Дані: копія й імпорт',f_title:'Назва',f_amount:'Сума, €',f_status:'Статус',f_paid:'Оплачено',f_plan:'Заплановано',f_cat:'Категорія',f_date:'Дата',f_km:'Пробіг, км',f_art:'Артикул',f_note:'Примітка',save:'Зберегти',cancel:'Скасувати',del:'Видалити',delq:'Точно видалити?',ntitle:'Нова витрата',etitle:'Редагувати витрату',d_text:'Скопіюй цей текст і збережи у файл або нотатки. Щоб відновити журнал, встав такий текст і натисни «Імпортувати».',imp:'Імпортувати',reset:'Скинути до початкових',resetq:'Точно скинути?',close:'Закрити',warn:'Браузер не дозволяє зберігати дані. Зміни зникнуть після закриття сторінки.',empty:'Нічого не знайдено. Зміни фільтр або додай витрату.',err:'Вкажи назву й суму більше 0 €.',derr:'Не вдалося прочитати дані. Встав повний текст, який копіював раніше.',copy:'Копіювати',copied:'Скопійовано: ',cfail:'Не вдалося скопіювати. Виділи текст пальцем і скопіюй вручну.',cpsec:'Копіювати розділ',edit:'Редагувати: ',pfail:'Фото завелике для збереження в браузері.',okA:'Оплачено. Позначити як заплановано',plA:'Заплановано. Позначити як оплачено',km:'км'},
+fr:{photo:'Photo de la voiture',rmphoto:'Retirer la photo',odoLbl:'kilomètres au compteur',cur:'Kilométrage actuel',last:'Dernière vidange',next:'Prochaine vidange',left:'Reste ',due:'C’est l’heure de vidanger',over:'Dépassé de ',spent:'Dépensé pour la voiture',paidw:'payé',planw:'prévu',q:'Rechercher par nom ou référence',segAll:'Tout',segPaid:'Payé',segPlan:'Prévu',expand:'Tout déplier',collapse:'Tout replier',add:'Ajouter',theme:'Thème',pass:'Fiche technique',todoh:'À vérifier',todoDone:'Tout est vérifié',withtxt:'Le prix d’achat (3 300 €) n’est pas inclus. Avec l’achat :',data:'Données : copie et import',f_title:'Nom',f_amount:'Montant, €',f_status:'Statut',f_paid:'Payé',f_plan:'Prévu',f_cat:'Catégorie',f_date:'Date',f_km:'Kilométrage, km',f_art:'Référence',f_note:'Remarque',save:'Enregistrer',cancel:'Annuler',del:'Supprimer',delq:'Vraiment supprimer ?',ntitle:'Nouvelle dépense',etitle:'Modifier la dépense',d_text:'Copie ce texte et garde-le dans un fichier ou une note. Pour restaurer le journal, colle ce texte et appuie sur « Importer ».',imp:'Importer',reset:'Revenir aux données initiales',resetq:'Vraiment réinitialiser ?',close:'Fermer',warn:'Le navigateur ne permet pas d’enregistrer les données. Les modifications disparaîtront à la fermeture de la page.',empty:'Rien trouvé. Change le filtre ou ajoute une dépense.',err:'Indique un nom et un montant supérieur à 0 €.',derr:'Impossible de lire les données. Colle le texte complet copié auparavant.',copy:'Copier',copied:'Copié : ',cfail:'Copie impossible. Sélectionne le texte avec le doigt et copie-le à la main.',cpsec:'Copier la section',edit:'Modifier : ',pfail:'Photo trop lourde pour être enregistrée dans le navigateur.',okA:'Payé. Marquer comme prévu',plA:'Prévu. Marquer comme payé',km:'km'}};
+const CATS=[['doc','Документи','Documents',210],['fuel','Пальне','Carburant',20],['eng','Запчастини двигуна','Pièces moteur',140],['engw','Робота механіка: двигун','Main-d’œuvre : moteur',165],['sus','Запчастини підвіски','Pièces de suspension',215],['susw','Робота механіка: підвіска','Main-d’œuvre : suspension',265],['light','Освітлення','Éclairage',48],['acc','Двірники й аксесуари','Essuie-glaces et accessoires',300],['tech','Електроніка та АКБ','Électronique et batterie',175]];
+const TODO=[['Дата, виконавець і чек за тонування','Date, prestataire et reçu du teintage'],['Гальма: що куплено і який розмір задніх дисків','Freins : ce qui est acheté et taille des disques arrière'],['Чеки AliExpress: різниця 1,70 €','Reçus AliExpress : écart de 1,70 €'],['Артикул фактично встановленого фланця колінвала','Référence réelle du flasque de vilebrequin posé'],['Стійки FEBI 24122 і доплати AUTODOC №3 (1,99 і 3,95 €) звірити з чеком','Vérifier le reçu des biellettes FEBI 24122 et les suppléments AUTODOC n°3 (1,99 et 3,95 €)'],['Звірити ціни з фактурами AUTODOC (з ПДВ 20%): Reinz 11,49 проти 9,29; Corteco 10,29 проти 8,29; Contitech 16,49 проти 13,49; KYB 910056 18,49 проти 14,99; KYB 910059 19,49 проти 15,99; FEBI 24122 21,98 проти 22,98; FEBI 39359 62,49 проти 50,99; FEBI 39360 54,49 проти 44,99','Vérifier les prix avec les factures AUTODOC (TVA 20 %) : Reinz 11,49 contre 9,29 ; Corteco 10,29 contre 8,29 ; Contitech 16,49 contre 13,49 ; KYB 910056 18,49 contre 14,99 ; KYB 910059 19,49 contre 15,99 ; FEBI 24122 21,98 contre 22,98 ; FEBI 39359 62,49 contre 50,99 ; FEBI 39360 54,49 contre 44,99']];
+const PASS=[
+['VIN','VIN','WVWZZZ3CZDE059498','WVWZZZ3CZDE059498'],
+['Тип і модель','Type et modèle','365 31X, Passat Variant','365 31X, Passat Variant'],
+['Комплектація','Finition','Comfortline BlueMotion Technology (CLBMT)','Comfortline BlueMotion Technology (CLBMT)'],
+['Двигун','Moteur','1.6 TDI CAYC, 77 кВт / 105 к.с.','1.6 TDI CAYC, 77 kW / 105 ch'],
+['КПП','Boîte','6-МКПП M6F, код MYP','Manuelle 6 vitesses M6F, code MYP'],
+['Зчеплення і маховик','Embrayage et volant moteur','Ø 228 мм; маховик двомасовий (за каталогами), точний номер звірити за VIN','Ø 228 mm ; volant bimasse (selon catalogues), référence exacte à vérifier avec le VIN'],
+['Шини','Pneus','205/55 R16','205/55 R16'],
+['Гальма спереду','Freins avant','312 × 25 мм, вентильовані (код PR 1ZM є в книжці)','312 × 25 mm, ventilés (code PR 1ZM dans le carnet)'],
+['Гальма ззаду','Freins arrière','282 × 12 мм, суцільні (за каталогами; код 1KW у книжці не бачу, звірити по диску)','282 × 12 mm, pleins (selon catalogues ; code 1KW absent du carnet, à vérifier sur le disque)'],
+['Масло','Huile','MOTUL 8100 X-CLEAN+ 5W-30 (VW 507 00)','MOTUL 8100 X-CLEAN+ 5W-30 (VW 507 00)'],
+['Перша реєстрація','Première immatriculation','27.11.2012','27/11/2012'],
+['Дата поставки (книжка)','Date de livraison (carnet)','14.12.2012 (рукописна, звірити)','14/12/2012 (manuscrite, à vérifier)'],
+['Дилер','Concessionnaire','Espace Auto des Costières, Nîmes (SIRET 365 279 609 00023)','Espace Auto des Costières, Nîmes (SIRET 365 279 609 00023)'],
+['Колір','Couleur','LC8Y, сіро-бежевий металік','LC8Y, gris-beige métallisé'],
+['Придбання','Achat','Куплено 09.10.2026, пробіг 302 049 км','Acheté le 09/10/2026, 302 049 km'],
+['PR-коди','Codes PR','B0A C3T G0K HJ7 J2D D38 1AT 1G2 2PP 5RG 5SL TF3 3S1 BTC QG1 8AY 8GV 8RM 1ZM L02 0YE G07 7MQ','B0A C3T G0K HJ7 J2D D38 1AT 1G2 2PP 5RG 5SL TF3 3S1 BTC QG1 8AY 8GV 8RM 1ZM L02 0YE G07 7MQ']];
+const SEED=[
+['doc','Carte grise, реєстрація авто',185.76,1,'','',0,'Carte grise, immatriculation'],
+['fuel','Заправка №1',50,1,'20 л по 2,50 €/л','',0,'Plein n°1','20 L à 2,50 €/L'],
+['fuel','Заправка №2',49.99,1,'19,31 л по 2,589 €/л','2026-10-28',0,'Plein n°2','19,31 L à 2,589 €/L'],
+['fuel','TotalEnergies, Relais de Torfou',107.61,1,'52,01 л по 2,069 €/л','2026-11-05',0,'TotalEnergies, Relais de Torfou','52,01 L à 2,069 €/L'],
+['eng','INA, комплект ГРМ і водяна помпа',126.99,1,'530 0550 32, AUTODOC №1','',0,'INA, kit de distribution et pompe à eau'],
+['eng','INA, ремінь приводу з натягувачем і муфтою генератора',67.49,1,'529 0475 20, AUTODOC №1','',0,'INA, courroie d’accessoires avec tendeur et poulie d’alternateur'],
+['eng','MAHLE/BEHR, термостат',26.99,1,'TI 15 92, AUTODOC №1','',0,'MAHLE/BEHR, thermostat'],
+['eng','Доставка AUTODOC №1',5.94,1,'','',0,'Livraison AUTODOC n°1'],
+['eng','MOTUL 8100 X-CLEAN+ 5W-30, 5 л',43.49,1,'106377, AUTODOC №2','',0,'MOTUL 8100 X-CLEAN+ 5W-30, 5 L'],
+['eng','MANN, масляний фільтр',9.99,1,'HU 7008 z','',0,'MANN, filtre à huile'],
+['eng','MANN, повітряний фільтр',13.49,1,'C 35 154','',0,'MANN, filtre à air'],
+['eng','MANN, паливний фільтр',29.49,1,'PU 8008/1','',0,'MANN, filtre à carburant'],
+['eng','MANN, салонний фільтр',13.99,1,'CUK 2939','',0,'MANN, filtre d’habitacle'],
+['eng','CONTITECH, ремінь масляного насоса',16.49,1,'CT1204','',0,'CONTITECH, courroie de pompe à huile'],
+['eng','CORTECO, передній сальник колінвалу',10.29,1,'20026412B','',0,'CORTECO, joint spi avant de vilebrequin'],
+['eng','Victor Reinz, герметик REINZOSIL',11.49,1,'','',0,'Victor Reinz, pâte d’étanchéité REINZOSIL'],
+['eng','VAG, передній фланець колінвала',196,1,'038 103 153 T, артикул звірити','',302400,'VAG, flasque d’étanchéité avant de vilebrequin','référence à vérifier'],
+['engw','Велике ТО двигуна з антифризом',460,1,'ГРМ, помпа, ремені, термостат, масло, 4 фільтри','',302400,'Grand entretien moteur avec antigel','distribution, pompe, courroies, thermostat, huile, 4 filtres'],
+['sus','KYB Excel-G, передні амортизатори, 2 шт.',102.98,1,'335808, AUTODOC №3','',0,'KYB Excel-G, amortisseurs avant, 2 pcs'],
+['sus','KYB Excel-G, задні амортизатори, 2 шт.',77.98,1,'344459','',0,'KYB Excel-G, amortisseurs arrière, 2 pcs'],
+['sus','KYB, передні пильники і відбійники',19.49,1,'910059','',0,'KYB, soufflets et butées avant'],
+['sus','KYB, задні пильники і відбійники',18.49,1,'910056','',0,'KYB, soufflets et butées arrière'],
+['sus','FEBI, передній лівий нижній ричаг',62.49,1,'39359','',0,'FEBI, bras inférieur avant gauche'],
+['sus','FEBI, передній правий нижній ричаг',54.49,1,'39360','',0,'FEBI, bras inférieur avant droit'],
+['sus','FEBI, передні стійки стабілізатора, 2 шт.',21.98,1,'24122, звірити з чеком','',0,'FEBI, biellettes de barre stabilisatrice avant, 2 pcs','vérifier avec le reçu'],
+['susw','Робота з підвіскою',460,1,'амортизатори, ричаги, стійки стабілізатора','',302400,'Main-d’œuvre suspension','amortisseurs, bras, biellettes de barre stabilisatrice'],
+['light','LED H7, ближнє світло, 2 шт.',23,1,'','',0,'LED H7, feux de croisement, 2 pcs'],
+['light','BEAMFLY LED H7, дальнє світло, 2 шт.',22.29,1,'','',0,'BEAMFLY LED H7, feux de route, 2 pcs'],
+['light','XELORD W5W T10, габаритні лампи',10.99,1,'','',0,'XELORD W5W T10, veilleuses'],
+['light','LED H8, протитуманні фари',15,1,'AliExpress, звірити з чеком','',0,'LED H8, antibrouillards','AliExpress, vérifier avec le reçu'],
+['light','Підсвічування дверей VW, 4 шт.',21,1,'','',0,'Éclairage de portes VW, 4 pcs'],
+['light','ZITWO, LED-комплект салону',16,1,'AliExpress, звірити з чеком','',0,'ZITWO, kit LED habitacle','AliExpress, vérifier avec le reçu'],
+['acc','Bosch Aerotwin A620S, передні двірники',22.99,1,'','',0,'Bosch Aerotwin A620S, balais d’essuie-glace avant'],
+['acc','Bosch A281H, задній двірник',11.49,1,'','',0,'Bosch A281H, balai arrière'],
+['acc','Тримач телефону',11,1,'','',0,'Support de téléphone'],
+['acc','Металеві накладки на педалі',20,1,'AliExpress, звірити з чеком','',0,'Couvre-pédales métalliques','AliExpress, vérifier avec le reçu'],
+['acc','Чохол для документів',7,1,'AliExpress, звірити з чеком','',0,'Pochette de documents','AliExpress, vérifier avec le reçu'],
+['tech','Apple AirTag',28,1,'','',0,'Apple AirTag'],
+['eng','NGK D-POWER №57, свічки розжарювання, 4 шт.',61.96,1,'Y1002AS, Amazon.fr','2026-11-08',0,'NGK D-POWER n°57, bougies de préchauffage, 4 pcs'],
+['engw','Заміна чотирьох свічок розжарювання',80,1,'','2026-11-08',0,'Remplacement des 4 bougies de préchauffage'],
+['tech','70mai A810 Lite, відеореєстратор з microSD 64 ГБ',94,1,'Amazon','2026-11-13',0,'70mai A810 Lite, dashcam avec microSD 64 Go'],
+['tech','VARTA A7 AGM 70 Ah, 760 A',200,1,'адаптацію виконано в ThinkDiag','2026-11-13',0,'VARTA A7 AGM 70 Ah, 760 A','adaptation faite avec ThinkDiag'],
+['acc','Тонування',200,1,'оплату підтвердив власник 15.12.2026; дату, виконавця й чек уточнити','',0,'Teintage des vitres','paiement confirmé par le propriétaire le 15.12.2026 ; date, prestataire et reçu à préciser']];
+const AR=/^(?=.*\d)(?!.*[А-Яа-яІіЇїЄєҐґ])[A-Za-z0-9][A-Za-z0-9 \/+\-]*$/;
+const mk=(r,i)=>{let n=r[4]||'',ar='';const p=n.split(', ');if(AR.test(p[0])){ar=p.shift();n=p.join(', ')}return{id:i+1,c:r[0],t:r[1],a:Math.round(r[2]*100),p:!!r[3],n,ar,d:r[5]||'',k:r[6]||0,tf:r[7]||'',nf:r[8]||'',sh:'',iv:'',wr:0,att:''}};
+Object.assign(T.ua,{gadd:'Фото запчастин',gfile:'Фото',gcap:'Підпис',gphoto:'Додати фото',gerr:'Не вдалося додати фото.',pvsave:'Зберегти файл',sort:'Сортування',s_def:'Як у журналі',s_sum:'За сумою',s_date:'За датою',s_name:'За назвою',s_plan:'Спершу заплановані',
+f_shop:'Магазин або майстер',f_inv:'Номер чека або фактури',f_war:'Гарантія, міс.',f_att:'Фактура: фото або PDF',f_atth:'Необов’язково. Файл зберігається лише в цьому браузері й не входить у JSON-копію.',attrm:'Прибрати файл',attopen:'Відкрити фактуру',attbig:'Файл завеликий (понад 8 МБ).',attfail:'Не вдалося обробити файл.',attlost:'Файл не знайдено в цьому браузері.',attcur:'Прикріплено: ',attnew:'Буде прикріплено: ',attno:'Сховище файлів недоступне в цьому браузері.',war:'гарантія ',mo:'міс.',
+svch:'Нагадування про ТО',svadd:'Додати пункт',svdone:'Виконано сьогодні',svedit:'Редагувати пункт: ',svdoneA:'Позначити виконаним: ',sv_name:'Назва',sv_ik:'Інтервал, км',sv_im:'Інтервал, міс.',sv_lk:'Остання заміна, км',sv_ld:'Остання заміна, дата',sv_nk:'Наступна на пробігу, км',sv_nd:'Наступна до дати',svnone:'Пробіг і дату не задано',svover:'Прострочено',svsoon:'Скоро',svok:'У нормі',svleft:'лишилось ',svover2:'прострочено на ',svdays:' дн.',svuntil:'до ',svhint:'Інтервали попередньо виставлені за припущенням. Звір їх з регламентом VW і майстром та зміни під себе. Масло має окрему наліпку зверху.',svdel:'Видалити пункт',svnew:'Новий пункт ТО',svedt:'Редагувати пункт ТО',svdone2:'Позначено виконаним: ',sverr:'Вкажи назву.',
+chart_h:'Витрати по місяцях',chart_nodate:'Без дати, не показано: ',chart_empty:'Додай дати до витрат, і тут з’явиться графік.',chart_paid:'оплачено',chart_plan:'заплановано',
+per1k:'за 1000 км (оплачено)',per1kno:'вкажи пробіг при купівлі',startkm:'Пробіг при купівлі',
+csv:'Експорт у CSV (Excel)',dl:'Завантажити JSON-файл',cpj:'Копіювати JSON',csvok:'CSV збережено. Відкрий його в Excel.',jsonok:'Копію збережено.',
+bk_never:'Резервної копії ще не було.',bk_ago:'Остання резервна копія була ',bk_days:' дн. тому.',bk_go:'Зробити копію',bk_later:'Пізніше',
+d_text:'Збережи файл-копію або скопіюй текст. Щоб відновити журнал, встав такий текст і натисни «Імпортувати». Прикріплені фактури в копію не входять.',csvh:['Дата','Категорія','Назва','Сума, €','Статус','Магазин або майстер','Номер чека або фактури','Гарантія, міс.','Артикул','Пробіг, км','Примітка'],hdrs:'Розділи ТО'});
+Object.assign(T.fr,{gadd:'Photo des pièces',gfile:'Photo',gcap:'Légende',gphoto:'Ajouter une photo',gerr:'Impossible d’ajouter la photo.',pvsave:'Enregistrer le fichier',sort:'Tri',s_def:'Ordre du journal',s_sum:'Par montant',s_date:'Par date',s_name:'Par nom',s_plan:'Prévus d’abord',
+f_shop:'Magasin ou garage',f_inv:'N° de ticket ou de facture',f_war:'Garantie, mois',f_att:'Facture : photo ou PDF',f_atth:'Facultatif. Le fichier reste dans ce navigateur et n’est pas inclus dans la copie JSON.',attrm:'Retirer le fichier',attopen:'Ouvrir la facture',attbig:'Fichier trop lourd (plus de 8 Mo).',attfail:'Impossible de traiter le fichier.',attlost:'Fichier introuvable dans ce navigateur.',attcur:'Joint : ',attnew:'Sera joint : ',attno:'Le stockage de fichiers n’est pas disponible dans ce navigateur.',war:'garantie ',mo:'mois',
+svch:'Rappels d’entretien',svadd:'Ajouter un point',svdone:'Fait aujourd’hui',svedit:'Modifier le point : ',svdoneA:'Marquer comme fait : ',sv_name:'Nom',sv_ik:'Intervalle, km',sv_im:'Intervalle, mois',sv_lk:'Dernier remplacement, km',sv_ld:'Dernier remplacement, date',sv_nk:'Prochain au kilométrage, km',sv_nd:'Prochain avant la date',svnone:'Kilométrage et date non définis',svover:'En retard',svsoon:'Bientôt',svok:'OK',svleft:'reste ',svover2:'dépassé de ',svdays:' j',svuntil:'avant le ',svhint:'Les intervalles sont des hypothèses de départ. Vérifie-les avec le programme VW et ton garage, puis adapte-les. La vidange a sa propre pastille en haut.',svdel:'Supprimer le point',svnew:'Nouveau point d’entretien',svedt:'Modifier le point d’entretien',svdone2:'Marqué comme fait : ',sverr:'Indique un nom.',
+chart_h:'Dépenses par mois',chart_nodate:'Sans date, non affichées : ',chart_empty:'Ajoute des dates aux dépenses pour voir le graphique.',chart_paid:'payé',chart_plan:'prévu',
+per1k:'pour 1000 km (payé)',per1kno:'indique le km à l’achat',startkm:'Kilométrage à l’achat',
+csv:'Export CSV (Excel)',dl:'Télécharger le fichier JSON',cpj:'Copier le JSON',csvok:'CSV enregistré. Ouvre-le dans Excel.',jsonok:'Copie enregistrée.',
+bk_never:'Aucune sauvegarde pour l’instant.',bk_ago:'Dernière sauvegarde il y a ',bk_days:' j.',bk_go:'Faire une copie',bk_later:'Plus tard',
+d_text:'Enregistre le fichier de copie ou copie le texte. Pour restaurer le journal, colle ce texte et appuie sur « Importer ». Les factures jointes ne sont pas incluses.',csvh:['Date','Catégorie','Nom','Montant, €','Statut','Magasin ou garage','N° de ticket ou de facture','Garantie, mois','Référence','Kilométrage, km','Remarque'],hdrs:'Sections'});
+
+T.en={photo:'Car photo',rmphoto:'Remove photo',odoLbl:'kilometers on the odometer',cur:'Current mileage',last:'Last oil change',next:'Next oil change',left:'Left: ',due:'Time to change the oil',over:'Overdue by ',spent:'Spent on the car',paidw:'paid',planw:'planned',q:'Search by name or part number',segAll:'All',segPaid:'Paid',segPlan:'Planned',expand:'Expand all',collapse:'Collapse all',add:'Add',theme:'Theme',pass:'Car passport',todoh:'Still to verify',todoDone:'Everything verified',withtxt:'The purchase price (€3,300) is not included. With it:',data:'Data: backup and import',f_title:'Name',f_amount:'Amount, $',f_status:'Status',f_paid:'Paid',f_plan:'Planned',f_cat:'Category',f_date:'Date',f_km:'Mileage, km',f_art:'Part number',f_note:'Note',save:'Save',cancel:'Cancel',del:'Delete',delq:'Really delete?',ntitle:'New expense',etitle:'Edit expense',imp:'Import',reset:'Reset to initial data',resetq:'Really reset?',close:'Close',warn:'The browser does not allow saving data. Changes will be lost when the page is closed.',empty:'Nothing found. Change the filter or add an expense.',err:'Enter a name and an amount above 0.',derr:'Could not read the data. Paste the full text you copied earlier.',copy:'Copy',copied:'Copied: ',cfail:'Could not copy. Select the text and copy it by hand.',cpsec:'Copy section',edit:'Edit: ',pfail:'Photo is too large to store in the browser.',okA:'Paid. Mark as planned',plA:'Planned. Mark as paid',km:'km'};
+Object.assign(T.en,{sort:'Sort',s_def:'Journal order',s_sum:'By amount',s_date:'By date',s_name:'By name',s_plan:'Planned first',
+f_shop:'Shop or mechanic',f_inv:'Receipt or invoice no.',f_war:'Warranty, months',f_att:'Invoice: photo or PDF',f_atth:'Optional. The file stays in this browser only and is not included in the JSON backup.',attrm:'Remove file',attopen:'Open invoice',attbig:'File is too large (over 8 MB).',attfail:'Could not process the file.',attlost:'File not found in this browser.',attcur:'Attached: ',attnew:'Will be attached: ',attno:'File storage is not available in this browser.',war:'warranty ',mo:'mo.',
+svch:'Maintenance reminders',svadd:'Add item',svdone:'Done today',svedit:'Edit item: ',svdoneA:'Mark as done: ',sv_name:'Name',sv_ik:'Interval, km',sv_im:'Interval, months',sv_lk:'Last done, km',sv_ld:'Last done, date',sv_nk:'Next at mileage, km',sv_nd:'Next by date',svnone:'Mileage and date not set',svover:'Overdue',svsoon:'Soon',svok:'OK',svleft:'left ',svover2:'overdue by ',svdays:' d',svuntil:'by ',svhint:'The intervals are starting assumptions. Check them against the VW schedule and your mechanic, then adjust. The oil has its own sticker at the top.',svdel:'Delete item',svnew:'New maintenance item',svedt:'Edit maintenance item',svdone2:'Marked as done: ',sverr:'Enter a name.',
+chart_h:'Spending by month',chart_nodate:'No date, not shown: ',chart_empty:'Add dates to expenses and the chart will appear here.',chart_paid:'paid',chart_plan:'planned',
+per1k:'per 1000 km (paid)',per1kno:'enter the mileage at purchase',startkm:'Mileage at purchase',
+csv:'Export CSV (Excel)',dl:'Download JSON file',cpj:'Copy JSON',csvok:'CSV saved. Open it in Excel.',jsonok:'Backup saved.',
+bk_never:'No backup yet.',bk_ago:'Last backup was ',bk_days:' days ago.',bk_go:'Back up now',bk_later:'Later',
+d_text:'Save the backup file or copy the text. To restore the journal, paste that text and press “Import”. Attached invoices are not included.',csvh:['Date','Category','Name','Amount, $','Status','Shop or mechanic','Receipt or invoice no.','Warranty, months','Part number','Mileage, km','Note'],hdrs:'Sections',
+pvsave:'Save file',gadd:'Part photos',gfile:'Photo',gcap:'Caption',gphoto:'Add photo',gerr:'Could not add the photo.'});
+const NEWK={
+ua:{tab_l:'Журнал',tab_p:'Плани',tab_g:'Галерея',pl_h:'Що планую зробити',pl_add:'Додати план',pl_total:'Орієнтовно разом',pl_empty:'Планів ще немає.',pl_title:'Що зробити',pl_est:'Орієнтовна сума',pl_pri:'Пріоритет',pl_hi:'Високий',pl_mid:'Середній',pl_lo:'Низький',pl_km:'До пробігу, км',pl_date:'До дати',pl_tolog:'У витрати',pl_tologA:'Перенести у витрати: ',pl_tologok:'Додано до витрат як заплановане: ',pl_tologno:'Спершу вкажи орієнтовну суму.',pl_done:'Зроблено',pl_new:'Новий план',pl_edit:'Редагувати план',pl_err:'Вкажи, що зробити.',pl_open:'Відкритих планів: ',pl_doneA:'Зроблено: ',pl_edA:'Редагувати план: ',
+gal_h:'Галерея авто',gal_add:'Додати фото авто',gal_empty:'Фото авто ще немає. Додай перше.',gal_bg:'Зробити фоном шапки',gal_bgok:'Фото стало фоном шапки.',gal_hint:'Фото зберігаються лише в цьому браузері й не входять у JSON-копію.',fx:'Курс € → $',fxhint:'Курс вручну, інтернет-курс тут недоступний.',f_amountd:'Сума, $'},
+fr:{tab_l:'Journal',tab_p:'Projets',tab_g:'Galerie',pl_h:'Ce que je prévois de faire',pl_add:'Ajouter un projet',pl_total:'Total estimé',pl_empty:'Aucun projet pour l’instant.',pl_title:'À faire',pl_est:'Montant estimé',pl_pri:'Priorité',pl_hi:'Haute',pl_mid:'Moyenne',pl_lo:'Basse',pl_km:'Avant le km',pl_date:'Avant le',pl_tolog:'Aux dépenses',pl_tologA:'Transférer aux dépenses : ',pl_tologok:'Ajouté aux dépenses comme prévu : ',pl_tologno:'Indique d’abord un montant estimé.',pl_done:'Fait',pl_new:'Nouveau projet',pl_edit:'Modifier le projet',pl_err:'Indique ce qu’il faut faire.',pl_open:'Projets ouverts : ',pl_doneA:'Fait : ',pl_edA:'Modifier le projet : ',
+gal_h:'Galerie de la voiture',gal_add:'Ajouter une photo',gal_empty:'Pas encore de photo. Ajoute la première.',gal_bg:'Mettre en fond d’en-tête',gal_bgok:'La photo est maintenant le fond d’en-tête.',gal_hint:'Les photos restent dans ce navigateur et ne sont pas incluses dans la copie JSON.',fx:'Taux € → $',fxhint:'Taux manuel, le taux en ligne n’est pas disponible ici.',f_amountd:'Montant, $'},
+en:{tab_l:'Ledger',tab_p:'Plans',tab_g:'Gallery',pl_h:'What I plan to do',pl_add:'Add plan',pl_total:'Estimated total',pl_empty:'No plans yet.',pl_title:'To do',pl_est:'Estimated amount',pl_pri:'Priority',pl_hi:'High',pl_mid:'Medium',pl_lo:'Low',pl_km:'By mileage, km',pl_date:'By date',pl_tolog:'To expenses',pl_tologA:'Move to expenses: ',pl_tologok:'Added to expenses as planned: ',pl_tologno:'Enter an estimated amount first.',pl_done:'Done',pl_new:'New plan',pl_edit:'Edit plan',pl_err:'Enter what to do.',pl_open:'Open plans: ',pl_doneA:'Done: ',pl_edA:'Edit plan: ',
+gal_h:'Car gallery',gal_add:'Add car photo',gal_empty:'No car photos yet. Add the first one.',gal_bg:'Use as header background',gal_bgok:'The photo is now the header background.',gal_hint:'Photos stay in this browser only and are not included in the JSON backup.',fx:'Rate € → $',fxhint:'Manual rate, a live rate is not available here.',f_amountd:'Amount, $'}};
+for(const l of ['ua','fr','en'])Object.assign(T[l],NEWK[l]);
+Object.assign(T.ua,{synced:'Дані синхронізовано з іншого пристрою.'});Object.assign(T.fr,{synced:'Données synchronisées depuis un autre appareil.'});Object.assign(T.en,{synced:'Data synced from another device.'});
+const CEN={doc:'Documents',fuel:'Fuel',eng:'Engine parts',engw:'Mechanic labor: engine',sus:'Suspension parts',susw:'Mechanic labor: suspension',light:'Lighting',acc:'Wipers and accessories',tech:'Electronics and battery'};
+const TODO_EN=['Date, workshop and receipt for the window tinting','Brakes: what was bought and the rear disc size','AliExpress receipts: €1.70 difference','Part number of the crankshaft flange actually installed','Check the receipt for the FEBI 24122 links and the AUTODOC no. 3 surcharges (€1.99 and €3.95)','Compare prices with the AUTODOC invoices (20% VAT): Reinz 11.49 vs 9.29; Corteco 10.29 vs 8.29; Contitech 16.49 vs 13.49; KYB 910056 18.49 vs 14.99; KYB 910059 19.49 vs 15.99; FEBI 24122 21.98 vs 22.98; FEBI 39359 62.49 vs 50.99; FEBI 39360 54.49 vs 44.99'];
+const PASS_EN=[['VIN','WVWZZZ3CZDE059498'],['Type and model','365 31X, Passat Variant'],['Trim','Comfortline BlueMotion Technology (CLBMT)'],['Engine','1.6 TDI CAYC, 77 kW / 105 hp'],['Gearbox','6-speed manual M6F, code MYP'],['Clutch and flywheel','Ø 228 mm; dual-mass flywheel (per catalogs), verify the exact part number by VIN'],['Tires','205/55 R16'],['Front brakes','312 × 25 mm, vented (PR code 1ZM in the booklet)'],['Rear brakes','282 × 12 mm, solid (per catalogs; PR 1KW is not in the booklet, check the disc)'],['Oil','MOTUL 8100 X-CLEAN+ 5W-30 (VW 507 00)'],['First registration','11/27/2012'],['Delivery date (booklet)','12/14/2012 (handwritten, verify)'],['Dealer','Espace Auto des Costières, Nîmes (SIRET 365 279 609 00023)'],['Color','LC8Y, grey-beige metallic'],['Purchase','Bought 10/09/2026, 302,049 km'],['PR codes','B0A C3T G0K HJ7 J2D D38 1AT 1G2 2PP 5RG 5SL TF3 3S1 BTC QG1 8AY 8GV 8RM 1ZM L02 0YE G07 7MQ']];
+const EN_SEED=[['Carte grise, vehicle registration'],['Fill-up no. 1','20 L at €2.50/L'],['Fill-up no. 2','19.31 L at €2.589/L'],['TotalEnergies, Relais de Torfou','52.01 L at €2.069/L'],['INA, timing belt kit and water pump'],['INA, accessory belt with tensioner and alternator pulley'],['MAHLE/BEHR, thermostat'],['AUTODOC no. 1 delivery'],['MOTUL 8100 X-CLEAN+ 5W-30, 5 L'],['MANN, oil filter'],['MANN, air filter'],['MANN, fuel filter'],['MANN, cabin filter'],['CONTITECH, oil pump belt'],['CORTECO, front crankshaft seal'],['Victor Reinz, REINZOSIL sealant'],['VAG, front crankshaft flange','part number to verify'],['Major engine service with coolant','timing, pump, belts, thermostat, oil, 4 filters'],['KYB Excel-G, front shock absorbers, 2 pcs'],['KYB Excel-G, rear shock absorbers, 2 pcs'],['KYB, front dust boots and bump stops'],['KYB, rear dust boots and bump stops'],['FEBI, front left lower control arm'],['FEBI, front right lower control arm'],['FEBI, front stabilizer links, 2 pcs','verify with the receipt'],['Suspension labor','shock absorbers, arms, stabilizer links'],['LED H7, low beam, 2 pcs'],['BEAMFLY LED H7, high beam, 2 pcs'],['XELORD W5W T10, parking lights'],['LED H8, fog lights','AliExpress, verify with the receipt'],['VW door lights, 4 pcs'],['ZITWO, LED cabin kit','AliExpress, verify with the receipt'],['Bosch Aerotwin A620S, front wipers'],['Bosch A281H, rear wiper'],['Phone holder'],['Metal pedal covers','AliExpress, verify with the receipt'],['Document holder','AliExpress, verify with the receipt'],['Apple AirTag'],['NGK D-POWER no. 57, glow plugs, 4 pcs'],['Replacing the four glow plugs'],['70mai A810 Lite, dashcam with 64 GB microSD'],['VARTA A7 AGM 70 Ah, 760 A','adaptation done with ThinkDiag'],['Window tinting','payment confirmed by the owner on 12/15/2026; date, workshop and receipt to be specified']];
+
+/* ---------- стан ---------- */
+const FXD=1.08;
+const SK='pasatik-sort',KEY6='pasatik-bortzhurnal-v6';
+const iso=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const todayS=()=>iso(new Date());
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SVC_SEED=[
+ ['ГРМ, водяна помпа і комплект ременя приводу','Distribution, pompe à eau et kit courroie d’accessoires',60000,0,302400,'',362400,'',0,'Timing belt, water pump and accessory belt kit'],
+ ['Масло та 4 фільтри (масляний, повітряний, паливний, салонний)','Huile et 4 filtres (huile, air, carburant, habitacle)',10000,0,302400,'',312400,'',1,'Oil and 4 filters (oil, air, fuel, cabin)'],
+ ['Гальмівна рідина','Liquide de frein',0,24,0,'',0,'',0,'Brake fluid'],
+ ['Гальмівні колодки й диски','Plaquettes et disques de frein',0,0,0,'',0,'',0,'Brake pads and discs'],
+ ['Технічний контроль (Contrôle technique)','Contrôle technique',0,24,0,'',0,'',0,'Technical inspection (Contrôle technique)'],
+ ['Страхування, поновлення','Assurance, renouvellement',0,12,0,'',0,'',0,'Insurance renewal']];
+const OLD_SVC=['ГРМ і водяна помпа','Паливний фільтр','Повітряний фільтр','Салонний фільтр'];
+const seedSvc=()=>SVC_SEED.map((s,i)=>({id:i+1,n:s[0],nf:s[1],ik:s[2],im:s[3],lk:s[4],ld:s[5],nk:s[6],nd:s[7],oil:!!s[8],ne:s[9]}));
+const num=v=>Number.isFinite(+v)&&+v>0?Math.round(+v):0;
+const normSvc=(s,i)=>({id:Number(s.id)||i+1,n:String(s.n||''),nf:String(s.nf||''),ik:num(s.ik),im:num(s.im),lk:num(s.lk),ld:/^\d{4}-\d{2}-\d{2}$/.test(s.ld)?s.ld:'',nk:num(s.nk),nd:/^\d{4}-\d{2}-\d{2}$/.test(s.nd)?s.nd:'',oil:!!s.oil,ne:String(s.ne||'')});
+const normPlan=(p,i)=>({id:Number(p.id)||i+1,t:String(p.t||''),tf:String(p.tf||''),te:String(p.te||''),a:num(p.a),c:CATS.some(c=>c[0]===p.c)?p.c:'eng',pri:[1,2,3].includes(+p.pri)?+p.pri:2,k:num(p.k),d:/^\d{4}-\d{2}-\d{2}$/.test(p.d)?p.d:'',n:String(p.n||''),done:!!p.done});
+const seedPlan=()=>[{id:1,t:'Гальма: диски й колодки (звірити розміри: перед 312, зад 282)',tf:'Freins : disques et plaquettes (vérifier les tailles : avant 312, arrière 282)',te:'Brakes: discs and pads (verify sizes: front 312, rear 282)',a:0,c:'eng',pri:2,k:0,d:'',n:'',done:false},{id:2,t:'Зчеплення і маховик: перевірити стан, за потреби замінити',tf:'Embrayage et volant moteur : contrôler l’état, remplacer si besoin',te:'Clutch and flywheel: inspect, replace if needed',a:0,c:'eng',pri:3,k:0,d:'',n:'',done:false}];
+const normGal=g=>{const o={};if(g&&typeof g==='object')for(const c of CATS.concat([['car']])){const a=g[c[0]];if(Array.isArray(a))o[c[0]]=a.filter(x=>x&&typeof x.k==='string'&&!/^gs\d$/.test(x.k)).map(x=>({k:x.k,c:String(x.c||''),cf:String(x.cf||''),ce:String(x.ce||'')}))}return o};
+function norm(d,prev){
+  const r=d.r.map(x=>({tf:'',nf:'',ar:'',n:'',d:'',k:0,sh:'',iv:'',wr:0,att:'',...x,sh:String(x.sh||''),iv:String(x.iv||''),wr:num(x.wr),att:typeof x.att==='string'&&!/^inv\d$/.test(x.att)?x.att:''}));
+  r.forEach(x=>{x.te=String(x.te||'');x.ne=String(x.ne||'');if(!x.te&&x.id>=1&&x.id<=SEED.length&&SEED[x.id-1][1]===x.t){x.te=EN_SEED[x.id-1][0];if(!x.ne)x.ne=EN_SEED[x.id-1][1]||''}});
+  let svc=Array.isArray(d.svc)?d.svc.map(normSvc):(prev&&prev.svc)||seedSvc();
+  if((Number(d.sv)||0)<2&&Array.isArray(d.svc)){const keep=svc.filter(x=>!OLD_SVC.includes(x.n)&&x.n!=='Гальмівна рідина'&&x.n!=='Гальмівні колодки й диски');svc=seedSvc().concat(keep.map((x,i)=>({...x,id:100+i})))}
+  else if((Number(d.sv)||0)<3&&Array.isArray(d.svc)){seedSvc().slice(4).forEach(q=>{if(!svc.some(x=>x.n===q.n)){q.id=Math.max(0,...svc.map(x=>x.id))+1;svc.push(q)}})}
+  let start0=num(d.start),fx0=Number(d.fx)>0?Number(d.fx):(prev&&prev.fx)||FXD;
+  if((Number(d.sv)||0)<4){
+    const DT={"5": "2026-10-12", "6": "2026-10-12", "7": "2026-10-12", "8": "2026-10-12", "9": "2026-10-19", "10": "2026-10-19", "11": "2026-10-19", "12": "2026-10-19", "13": "2026-10-19", "14": "2026-10-19", "15": "2026-10-19", "16": "2026-10-19", "19": "2026-10-27", "20": "2026-10-27", "21": "2026-10-27", "22": "2026-10-27", "23": "2026-10-27", "24": "2026-10-27", "25": "2026-10-27", "18": "2026-11-05", "26": "2026-11-05"};
+    r.forEach(x=>{if(x.id>=1&&x.id<=SEED.length&&SEED[x.id-1][1]===x.t){
+      if(DT[x.id]&&!x.d)x.d=DT[x.id];
+      if(x.id===40&&x.d==='2026-11-08'){x.d='2026-11-11';x.k=302650}
+      if(x.id===42&&x.d==='2026-11-13')x.d='2026-11-14'}});
+    if(!start0)start0=302049;
+    if(fx0===1.17)fx0=FXD;
+    svc.forEach(x=>{if(x.n.startsWith('ГРМ')||x.oil){if(!x.ld)x.ld='2026-11-05'}if(x.n.startsWith('Олива та')||x.n.startsWith('Масло та'))x.n=x.n.replace(/^Олива/,'Масло')});
+  }
+  svc.forEach(x=>{if(!x.ne){const m=SVC_SEED.find(q=>q[0]===x.n);if(m)x.ne=m[9]}});
+  return{r,cur:Number.isFinite(d.cur)?d.cur:(prev?prev.cur:302930),last:Number.isFinite(d.last)?d.last:(prev?prev.last:302400),todo:Array.isArray(d.todo)?d.todo:[],
+    svc,sv:4,plan:Array.isArray(d.plan)?d.plan.map(normPlan):(prev&&prev.plan)||seedPlan(),fx:fx0,gal:normGal(d.gal),gs:d.gs?1:0,ts:Number(d.ts)||0,hero:String(d.hero||''),start:start0,bk:Number(d.bk)||0,born:Number(d.born)||Date.now(),snooze:Number(d.snooze)||0,
+    nid:Math.max(Number(d.nid)||0,...r.map(x=>x.id||0))+1,nsid:Math.max(Number(d.nsid)||0,...svc.map(x=>x.id||0))+1,npid:Math.max(Number(d.npid)||0,...(Array.isArray(d.plan)?d.plan:[{id:2}]).map(x=>Number(x.id)||0))+1}
+}
+const fresh=()=>norm({r:SEED.map(mk),cur:302930,last:302400,todo:[],nid:SEED.length+1,svc:seedSvc(),sv:3,born:Date.now()});
+let S=null,L='ua';
+for(const k of [KEY,KEY6]){try{S=JSON.parse(localStorage.getItem(k))}catch(e){S=null}if(S&&Array.isArray(S.r))break;S=null}
+S=S?norm(S):fresh();
+try{const l=localStorage.getItem(LK);L=l==='fr'||l==='en'?l:'ua'}catch(e){}
+let sortK='def';try{sortK=localStorage.getItem(SK)||'def'}catch(e){}
+if(!['def','sum','date','name','plan'].includes(sortK))sortK='def';
+let flt={q:'',st:'all',c:''},editId=null,armDel=false,armReset=false,toastT,pendAtt,svId=null,armSv=false;
+const open=new Set();
+const t=k=>T[L][k];
+const warnStore=()=>{$('#warn').hidden=false};
+const save=q=>{if(!q)S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){warnStore()}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const loc=()=>L==='fr'?'fr-FR':L==='en'?'en-US':'uk-UA';
+const FX=()=>L==='en'?(S.fx||FXD):1;
+const eur=c=>L==='en'?(c/100*FX()).toLocaleString('en-US',{style:'currency',currency:'USD'}):(c/100).toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const km=n=>Number(n).toLocaleString(loc())+' '+t('km');
+const fd=d=>{const p=d.split('-');return L==='en'?`${p[1]}/${p[2]}/${p[0]}`:p.reverse().join(L==='fr'?'/':'.')};
+const cn=c=>L==='fr'?c[2]:L==='en'?CEN[c[0]]:c[1];
+const col=h=>`hsl(${h} 42% 42%)`;
+const T0=x=>L==='fr'&&x.tf?x.tf:L==='en'&&x.te?x.te:x.t,N0=x=>L==='fr'&&x.nf?x.nf:L==='en'&&x.ne?x.ne:x.n;
+const SN=x=>L==='fr'&&x.nf?x.nf:L==='en'&&x.ne?x.ne:x.n;
+function toast(m){const el=$('#toast');el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},2600)}
+function copy(s,quiet){
+  const done=()=>toast(quiet||t('copied')+(s.length>40?s.slice(0,40)+'…':s));
+  const fb=()=>{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();if(ok)done();else toast(t('cfail'))};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(done,fb);else fb();
+  return true;
+}
+async function dlFile(name,mime,text,bom){
+  const data=bom?'\ufeff'+text:text;
+  try{if(/^application\/json/.test(mime)&&navigator.canShare&&navigator.share){const f=new File([data],name,{type:mime});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}}catch(e){if(e&&e.name==='AbortError')return}
+  const bl=new Blob([data],{type:mime}),u=URL.createObjectURL(bl),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
+}
+
+/* ---------- файли фактур (IndexedDB) ---------- */
+let dbp=null;
+const db=()=>dbp||(dbp=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no idb'));const q=indexedDB.open('pasatik-att',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
+const idb=(mode,fn)=>db().then(d=>new Promise((res,rej)=>{const tx=d.transaction('f',mode),r=fn(tx.objectStore('f'));tx.oncomplete=()=>res(r&&r.result);tx.onerror=tx.onabort=()=>rej(tx.error)}));
+const idbGet=k=>idb('readonly',s=>s.get(k)),idbPut=(k,v)=>idb('readwrite',s=>s.put(v,k)),idbDel=k=>idb('readwrite',s=>s.delete(k)),idbClr=()=>idb('readwrite',s=>s.clear());
+const dataBlob=u=>{const m=u.split(','),mime=(m[0].match(/data:([^;]+)/)||[])[1]||'image/jpeg',bin=atob(m[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:mime})};
+async function putBlob(k,r){await idbPut(k,r)}
+function delPhoto(k){idbDel(k).catch(()=>{})}
+async function blobGet(k){
+  try{const r=await idbGet(k);if(r)return r}catch(e){}
+  return null;
+}
+function prepFile(f){return new Promise((res,rej)=>{
+  if(f.type==='application/pdf'){f.size>8e6?rej('big'):res({blob:f,name:f.name,type:f.type});return}
+  if(!f.type.startsWith('image/')){rej('type');return}
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res({blob:b,name:f.name.replace(/\.\w+$/,'')+'.jpg',type:'image/jpeg'}):rej('fail'),'image/jpeg',.78)};
+  img.onerror=()=>{URL.revokeObjectURL(u);rej('fail')};img.src=u})}
+async function openAtt(key){
+  try{const r=await blobGet(key);if(!r){toast(t('attlost'));return}
+    if(r.type.startsWith('image/')){
+      if(pvUrl)URL.revokeObjectURL(pvUrl);pvUrl=URL.createObjectURL(r.blob);
+      $('#pvimg').src=pvUrl;$('#pvcap').textContent='';$('#pvrm').hidden=true;$('#pvbg').hidden=true;$('#pvimg').alt=r.name;$('#pvdl').onclick=()=>dlFile(r.name,r.type,r.blob);$('#pv').showModal();return}
+    await dlFile(r.name,r.type,r.blob);
+  }catch(e){toast(t('attlost'))}
+}
+let pvUrl=null;
+/* ---------- анімація чисел і одометр ---------- */
+const prevV=new Map();let first=true;
+function cnt(el,key,v){
+  const from=prevV.has(key)?prevV.get(key):(first?0:v);
+  prevV.set(key,v);cancelAnimationFrame(el._r);
+  if(RM()||from===v){el.textContent=eur(v);return}
+  const t0=performance.now();
+  (function f(x){const p=Math.min(1,(x-t0)/700),e=1-Math.pow(1-p,3);el.textContent=eur(Math.round(from+(v-from)*e));if(p<1)el._r=requestAnimationFrame(f)})(t0);
+}
+function odo(n,anim){
+  const el=$('#odo');
+  const set=v=>{el.innerHTML=String(v).padStart(6,'0').split('').map((d,i)=>`<span${i===3?' class="g"':''}>${d}</span>`).join('')};
+  if(!anim||RM()){set(n);return}
+  const t0=performance.now();
+  (function f(x){const p=Math.min(1,(x-t0)/1100),e=1-Math.pow(1-p,3);set(Math.round(n*e));if(p<1)requestAnimationFrame(f)})(t0);
+}
+function oil(){
+  const next=S.last+10000,left=next-S.cur,used=Math.max(0,Math.min(1.2,(S.cur-S.last)/10000));
+  $('#next').textContent=km(next);
+  $('#left').textContent=left>0?t('left')+km(left):left===0?t('due'):t('over')+km(-left);
+  const h=used<.6?135:Math.max(0,135*(1-(used-.6)/.4));
+  $('#bar').style.width=Math.max(0,Math.min(100,used*100))+'%';
+  $('#bar').style.background=`hsl(${h} 75% 24%)`;
+  $('#cur').value=S.cur;$('#last').value=S.last;$('#start').value=S.start||'';
+}
+function pass(){
+  $('#pass').innerHTML=PASS.map((r,i)=>{const v=L==='fr'?r[3]:L==='en'?PASS_EN[i][1]:r[2];return `<div class="pr"><span class="pk">${esc(L==='fr'?r[1]:L==='en'?PASS_EN[i][0]:r[0])}</span><span class="av">${esc(v)}</span><button type="button" class="cp" data-cp="${esc(v)}">${t('copy')}</button></div>`}).join('');
+}
+
+/* ---------- ТО ---------- */
+const dleft=d=>Math.round((new Date(d+'T00:00:00')-new Date(todayS()+'T00:00:00'))/864e5);
+const RANK={none:0,ok:1,soon:2,over:3};
+function svState(s){
+  let st='none';const parts=[];
+  const up=n=>{if(RANK[n]>RANK[st])st=n};
+  if(s.nk){const l=s.nk-S.cur;parts.push(l>0?t('svleft')+km(l):t('svover2')+km(-l));up(l<=0?'over':l<=1500?'soon':'ok')}
+  if(s.nd){const dl=dleft(s.nd);parts.push(t('svuntil')+fd(s.nd)+' ('+(dl>=0?t('svleft')+dl:t('svover2')+(-dl))+t('svdays')+')');up(dl<0?'over':dl<=30?'soon':'ok')}
+  return{st,txt:parts.join(', ')||t('svnone')};
+}
+function renderSvc(){
+  const items=S.svc.map(s=>({s,...svState(s)})).sort((a,b)=>RANK[b.st]-RANK[a.st]);
+  $('#svc').innerHTML=items.map(({s,st,txt})=>`<div class="sv ${st}"><span class="svb">${st==='over'?t('svover'):st==='soon'?t('svsoon'):st==='ok'?t('svok'):'–'}</span><div class="svt"><span class="t">${esc(SN(s))}</span><span class="m">${esc(txt)}</span></div><button class="ed" type="button" data-sd="${s.id}" aria-label="${t('svdoneA')}${esc(SN(s))}" title="${t('svdone')}">✓</button><button class="ed" type="button" data-se="${s.id}" aria-label="${t('svedit')}${esc(SN(s))}">✎</button></div>`).join('');
+}
+const addM=(d,m)=>{const x=new Date(d+'T00:00:00');x.setMonth(x.getMonth()+m);return iso(x)};
+function svDone(id){
+  const s=S.svc.find(x=>x.id===id);if(!s)return;
+  s.lk=S.cur;s.ld=todayS();if(s.oil){S.last=S.cur;oil()}if(s.ik)s.nk=S.cur+s.ik;if(s.im)s.nd=addM(todayS(),s.im);
+  save();renderSvc();toast(t('svdone2')+SN(s));
+}
+function openSv(id){
+  svId=id;armSv=false;const s=id?S.svc.find(x=>x.id===id):null;
+  $('#svh').textContent=s?t('svedt'):t('svnew');
+  $('#svn').value=s?s.n:'';
+  $('#svik').value=s&&s.ik||'';$('#svim').value=s&&s.im||'';$('#svlk').value=s&&s.lk||'';$('#svld').value=s&&s.ld||'';$('#svnk').value=s&&s.nk||'';$('#svnd').value=s&&s.nd||'';
+  $('#sverr').hidden=true;$('#svdel').hidden=!s;$('#svdel').textContent=t('svdel');
+  $('#sd').showModal();
+}
+
+/* ---------- графік і суми ---------- */
+function chart(){
+  const m=new Map();let nod=0,nodS=0;
+  S.r.forEach(x=>{if(!/^\d{4}-\d{2}/.test(x.d)){nod++;nodS+=x.a;return}const k=x.d.slice(0,7),o=m.get(k)||{p:0,l:0};if(x.p)o.p+=x.a;else o.l+=x.a;m.set(k,o)});
+  const note=nod?`<p class="m">${t('chart_nodate')}${nod} (${eur(nodS)})</p>`:'';
+  const keys=[...m.keys()].sort();
+  if(!keys.length){$('#chart').innerHTML=`<h2>${t('chart_h')}</h2><p class="m">${t('chart_empty')}</p>${note}`;return}
+  let [y,mo]=keys[0].split('-').map(Number);const [ey,em]=keys[keys.length-1].split('-').map(Number);const ms=[];
+  while(y<ey||(y===ey&&mo<=em)){ms.push(`${y}-${String(mo).padStart(2,'0')}`);mo++;if(mo>12){mo=1;y++}}
+  const sh=ms.slice(-12),mx=Math.max(...sh.map(k=>{const o=m.get(k)||{p:0,l:0};return o.p+o.l}));
+  const H=110,hh=v=>v?Math.max(2,Math.round(v/mx*H)):0;
+  $('#chart').innerHTML=`<h2>${t('chart_h')}</h2><ul class="bars">${sh.map(k=>{const o=m.get(k)||{p:0,l:0},[yy,mm]=k.split('-');
+    return `<li><span class="bv" aria-hidden="true">${Math.round((o.p+o.l)/100*FX())}</span><span class="bc"><i class="bp" style="height:${hh(o.p)}px"></i><i class="bl" style="height:${hh(o.l)}px"></i></span><span class="bm" aria-hidden="true">${mm}.${yy.slice(2)}</span><span class="sr">${mm}.${yy}: ${t('chart_paid')} ${eur(o.p)}, ${t('chart_plan')} ${eur(o.l)}</span></li>`}).join('')}</ul><p class="m key"><span class="sw kp"></span>${t('chart_paid')} <span class="sw kl"></span>${t('chart_plan')}</p>${note}`;
+}
+const meta=x=>{const m=[N0(x),x.sh,x.iv&&'№ '+x.iv,x.wr&&(t('war')+x.wr+' '+t('mo')),x.d&&fd(x.d),x.k&&km(x.k)].filter(Boolean);return m.length?`<span class="m">${esc(m.join(', '))}</span>`:''};
+const row=x=>`<div class="row"><button class="st${x.p?' ok':''}" type="button" data-t="${x.id}" aria-label="${x.p?t('okA'):t('plA')}"></button><div class="body"><span class="t">${esc(T0(x))}</span>${x.ar?`<span class="art"><span class="av">${esc(x.ar)}</span><button type="button" class="cp" data-cp="${esc(x.ar)}">${t('copy')}</button></span>`:''}${meta(x)}</div><span class="am${x.p?'':' pl'}" data-cnt="a${x.id}" data-v="${x.a}">${eur(x.a)}</span>${x.att?`<button class="ed" type="button" data-a="${esc(x.att)}" aria-label="${t('attopen')}: ${esc(T0(x))}" title="${t('attopen')}">📎</button>`:'<span></span>'}<button class="ed" type="button" data-e="${x.id}" aria-label="${t('edit')}${esc(T0(x))}">✎</button></div>`;
+const gcap=g=>L==='fr'&&g.cf?g.cf:L==='en'&&g.ce?g.ce:g.c;
+const galHtml=c=>{const a=S.gal[c]||[];return a.length?`<div class="gal">${a.map(g=>`<button type="button" class="th" data-gv="${esc(g.k)}" data-gc="${c}"><img data-gk="${esc(g.k)}" alt="${esc(gcap(g))}"><span>${esc(gcap(g))}</span></button>`).join('')}</div>`:''};
+const urlC=new Map();
+async function thUrl(k){if(urlC.has(k))return urlC.get(k);const r=await blobGet(k);if(!r)return'';const u=URL.createObjectURL(r.blob);urlC.set(k,u);return u}
+function loadThumbs(){if(!window.indexedDB)return;document.querySelectorAll('img[data-gk]').forEach(async im=>{try{const u=await thUrl(im.dataset.gk);if(u)im.src=u}catch(e){}})}
+function sortRows(rows){
+  const a=rows.slice(),cmp={sum:(p,q)=>q.a-p.a,date:(p,q)=>(q.d||'').localeCompare(p.d||'')||0,name:(p,q)=>T0(p).localeCompare(T0(q),loc()),plan:(p,q)=>(p.p?1:0)-(q.p?1:0)}[sortK];
+  if(sortK==='date'){return a.sort((p,q)=>!p.d&&q.d?1:p.d&&!q.d?-1:(q.d||'').localeCompare(p.d||''))}
+  return cmp?a.sort(cmp):a;
+}
+
+function render(){
+  const tot=S.r.reduce((s,x)=>s+x.a,0),paid=S.r.filter(x=>x.p).reduce((s,x)=>s+x.a,0);
+  const base=S.start>0&&S.cur>S.start?S.cur-S.start:0,p1k=v=>base?eur(Math.round(v/base*1000)):'';
+  [['#tot','tot',tot],['#paid','paid',paid],['#plan','plan',tot-paid]].forEach(([s,k,v])=>cnt($(s),k,v));
+  $('#withcar').textContent=eur(tot+330000);
+  $('#p1k').textContent=base?p1k(paid):t('per1kno');
+  const by=CATS.map(c=>({id:c[0],n:cn(c),h:c[3],s:S.r.filter(x=>x.c===c[0]).reduce((s,x)=>s+x.a,0),pp:S.r.filter(x=>x.c===c[0]&&x.p).reduce((s,x)=>s+x.a,0)})).filter(b=>b.s);
+  $('#ruler').innerHTML=by.map(b=>`<i style="flex:${b.s};background:${col(b.h)}"></i>`).join('');
+  $('#legend').innerHTML=by.map(b=>`<button class="chip${flt.c===b.id?' on':''}" type="button" data-c="${b.id}" aria-pressed="${flt.c===b.id}"><span class="sw" style="background:${col(b.h)}"></span>${b.n}<b>${eur(b.s)}</b>${base?`<small>${p1k(b.pp)}/1000 ${t('km')}</small>`:''}</button>`).join('');
+  chart();
+  const q=flt.q.trim().toLowerCase();
+  const ok=x=>(!flt.c||x.c===flt.c)&&(flt.st==='all'||(flt.st==='paid')===x.p)&&(!q||(x.t+' '+x.tf+' '+x.n+' '+x.nf+' '+(x.ar||'')+' '+x.sh+' '+x.iv).toLowerCase().includes(q));
+  let h='';
+  for(const c of CATS){
+    const rows=sortRows(S.r.filter(x=>x.c===c[0]&&ok(x)));
+    if(rows.length){const gs=rows.reduce((s,x)=>s+x.a,0);h+=`<details class="grp" data-g="${c[0]}"${open.has(c[0])||q||flt.c?' open':''}><summary><span class="gn">${cn(c)}</span><span class="gc">${rows.length}</span><span class="gs" data-cnt="g${c[0]}" data-v="${gs}">${eur(gs)}</span><i class="chev" aria-hidden="true"></i></summary>${rows.map(row).join('')}${galHtml(c[0])}<div class="gf"><button type="button" class="btn sec sm" data-ga="${c[0]}">${t('gphoto')}</button><button type="button" class="btn sec sm" data-cpg="${c[0]}">${t('cpsec')}</button></div></details>`}
+  }
+  $('#ledger').innerHTML=h||`<p class="empty">${t('empty')}</p>`;
+  loadThumbs();
+  document.querySelectorAll('#ledger .gs[data-cnt]').forEach(el=>cnt(el,el.dataset.cnt,+el.dataset.v));
+  first=false;
+  const left=TODO.filter((_,i)=>!S.todo.includes(i)).length;
+  $('#todoh').textContent=left?`${t('todoh')} (${left})`:t('todoDone');
+  $('#todo').innerHTML=TODO.map((x,i)=>{const d=S.todo.includes(i);return `<label class="${d?'done':''}"><input type="checkbox" data-o="${i}"${d?' checked':''}><span>${esc(L==='fr'?x[1]:L==='en'?TODO_EN[i]:x[0])}</span></label>`}).join('');
+  renderSvc();bkCheck();renderPlans();renderCarGal();
+}
+function renderCarGal(){
+  const a=S.gal.car||[];
+  $('#cargal').innerHTML=a.length?`<div class="bigg">${a.map(g=>`<button type="button" class="th" data-gv="${esc(g.k)}" data-gc="car"><img data-gk="${esc(g.k)}" alt="${esc(gcap(g))}"><span>${esc(gcap(g))}</span></button>`).join('')}</div>`:`<p class="m" style="padding:6px 10px">${t('gal_empty')}</p>`;
+  loadThumbs();
+}
+const ptitle=p=>L==='fr'&&p.tf?p.tf:L==='en'&&p.te?p.te:p.t;
+const PRI={3:'pl_hi',2:'pl_mid',1:'pl_lo'};
+function renderPlans(){
+  const open=S.plan.filter(p=>!p.done),est=open.reduce((s,p)=>s+p.a,0);
+  $('#ptot').innerHTML=`${t('pl_open')}${open.length}. ${t('pl_total')}: <b>${eur(est)}</b>`;
+  const items=S.plan.slice().sort((a,b)=>(a.done-b.done)||(b.pri-a.pri)||((a.d||'9').localeCompare(b.d||'9')));
+  $('#plans').innerHTML=items.length?items.map(p=>{const m=[p.k&&km(p.k),p.d&&fd(p.d),p.n].filter(Boolean).join(', ');
+    return `<div class="pl${p.done?' done':''}"><input type="checkbox" data-pd="${p.id}"${p.done?' checked':''} aria-label="${t('pl_doneA')}${esc(ptitle(p))}"><div class="body"><span class="t">${esc(ptitle(p))}</span><span class="m"><span class="pb2 p${p.pri}">${t(PRI[p.pri])}</span>${esc(m)}</span></div><span class="am${p.a?'':' pl2'}">${p.a?eur(p.a):'—'}</span><button class="btn sec sm" type="button" data-pt="${p.id}" aria-label="${t('pl_tologA')}${esc(ptitle(p))}">${t('pl_tolog')}</button><button class="ed" type="button" data-pe="${p.id}" aria-label="${t('pl_edA')}${esc(ptitle(p))}">✎</button></div>`}).join(''):`<p class="m" style="padding:10px">${t('pl_empty')}</p>`;
+}
+function bkCheck(){
+  const now=Date.now(),age=S.bk?(now-S.bk)/864e5:(now-S.born)/864e5;
+  const need=(S.bk?age>=30:age>=7)&&now>S.snooze;
+  $('#bk').hidden=!need;
+  if(need)$('#bkt').textContent=S.bk?t('bk_ago')+Math.floor(age)+t('bk_days'):t('bk_never');
+}
+function markBackup(){S.bk=Date.now();S.snooze=0;save();bkCheck()}
+function applyLang(){
+  document.documentElement.lang=L==='fr'?'fr':L==='en'?'en':'uk';
+  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=t(e.dataset.i)});
+  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t(e.dataset.ph)});
+  document.querySelectorAll('[data-al]').forEach(e=>{e.setAttribute('aria-label',t(e.dataset.al))});
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  $('#fc').innerHTML=$('#pdc').innerHTML=CATS.map(c=>`<option value="${c[0]}">${cn(c)}</option>`).join('');
+  document.querySelectorAll('[data-i=f_amount]').forEach(e=>{e.textContent=t(L==='en'?'f_amountd':'f_amount')});
+  $('#pdal').textContent=t('pl_est')+(L==='en'?', $':', €');
+  $('#fxw').hidden=L!=='en';$('#fx').value=S.fx;
+  $('#sort').value=sortK;
+  $('#all').textContent=t('expand');
+  $('#reset').textContent=t('reset');
+  pass();oil();render();
+}
+
+/* ---------- плавне розгортання розділів ---------- */
+function toggleDet(d){
+  if(d._a)d._a.cancel();
+  const s=d.querySelector('summary'),sh=s.offsetHeight;
+  if(d.open){
+    const from=d.offsetHeight;d._a=d.animate({height:[from+'px',sh+'px']},{duration:220,easing:'ease-out'});
+    const end=()=>{d._a=null;d.open=false};d._a.onfinish=end;d._a.oncancel=()=>{d._a=null};
+  }else{
+    d.open=true;const to=d.offsetHeight;d._a=d.animate({height:[sh+'px',to+'px']},{duration:260,easing:'ease-out'});
+    d._a.onfinish=()=>{d._a=null};d._a.oncancel=()=>{d._a=null};
+  }
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('details.grp>summary');
+  if(s&&!RM()&&s.parentElement.animate){e.preventDefault();toggleDet(s.parentElement)}
+},true);
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-cp]');if(c){copy(c.dataset.cp);return}
+  const g=e.target.closest('[data-cpg]');
+  if(g){const id=g.dataset.cpg;copy(S.r.filter(r=>r.c===id).map(r=>[T0(r),r.ar,eur(r.a)].filter(Boolean).join(' | ')).join('\n'))}
+});
+$('#ledger').addEventListener('click',e=>{
+  const s=e.target.closest('[data-t]'),b=e.target.closest('[data-e]'),a=e.target.closest('[data-a]'),gv=e.target.closest('[data-gv]'),ga=e.target.closest('[data-ga]');
+  if(gv)showGal(gv.dataset.gc,gv.dataset.gv);
+  else if(ga)openGd(ga.dataset.ga);
+  else if(s){const x=S.r.find(r=>r.id==s.dataset.t);if(x){x.p=!x.p;save();render()}}
+  else if(a)openAtt(a.dataset.a);
+  else if(b)openEd(Number(b.dataset.e));
+});
+$('#ledger').addEventListener('toggle',e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){if(e.target.open)open.add(g);else open.delete(g)}},true);
+$('#all').addEventListener('click',()=>{
+  const ds=[...document.querySelectorAll('#ledger details')];
+  const allOpen=ds.length>0&&ds.every(d=>d.open);
+  ds.forEach(d=>{if(d.open===allOpen){if(RM()||!d.animate)d.open=!allOpen;else toggleDet(d)}});
+  $('#all').textContent=allOpen?t('expand'):t('collapse');
+});
+$('#legend').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){flt.c=flt.c===c.dataset.c?'':c.dataset.c;render()}});
+$('#q').addEventListener('input',e=>{flt.q=e.target.value;render()});
+$('#sort').addEventListener('change',e=>{sortK=e.target.value;try{localStorage.setItem(SK,sortK)}catch(x){}render()});
+$('#seg').addEventListener('click',e=>{
+  const b=e.target.closest('[data-s]');if(!b)return;
+  flt.st=b.dataset.s;
+  document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  render();
+});
+$('#todo').addEventListener('change',e=>{
+  const i=Number(e.target.dataset.o);
+  S.todo=e.target.checked?[...new Set([...S.todo,i])]:S.todo.filter(v=>v!==i);
+  save();render();
+});
+$('#fx').addEventListener('change',e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(v>0){S.fx=v;save();render()}$('#fx').value=S.fx});
+['cur','last','start'].forEach(id=>$('#'+id).addEventListener('change',e=>{
+  const v=parseInt(e.target.value,10);
+  if(Number.isFinite(v)&&v>=0){S[id]=v;save();if(id==='cur')odo(S.cur,false)}
+  oil();render();
+}));
+$('#theme').addEventListener('click',()=>{
+  const r=document.documentElement;
+  const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=dark?'light':'dark';
+});
+$('#lang').addEventListener('click',e=>{
+  const b=e.target.closest('[data-l]');if(!b||b.dataset.l===L)return;
+  L=b.dataset.l;try{localStorage.setItem(LK,L)}catch(x){}
+  applyLang();
+});
+
+/* ---------- ТО: події ---------- */
+$('#svc').addEventListener('click',e=>{
+  const d=e.target.closest('[data-sd]'),b=e.target.closest('[data-se]');
+  if(d)svDone(Number(d.dataset.sd));else if(b)openSv(Number(b.dataset.se));
+});
+$('#svadd').addEventListener('click',()=>openSv(null));
+$('#svx').addEventListener('click',()=>$('#sd').close());
+$('#svdel').addEventListener('click',()=>{
+  if(!armSv){armSv=true;$('#svdel').textContent=t('delq');return}
+  S.svc=S.svc.filter(s=>s.id!==svId);save();$('#sd').close();renderSvc();
+});
+$('#sf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#svn').value.trim();if(!n){$('#sverr').textContent=t('sverr');$('#sverr').hidden=false;return}
+  const rec={n,ik:num($('#svik').value),im:num($('#svim').value),lk:num($('#svlk').value),ld:$('#svld').value,nk:num($('#svnk').value),nd:$('#svnd').value};
+  if(svId){const o=S.svc.find(s=>s.id===svId);if(o.n!==rec.n){o.nf='';o.ne=''}Object.assign(o,rec)}
+  else S.svc.push({id:S.nsid++,nf:'',ne:'',...rec});
+  save();$('#sd').close();renderSvc();
+});
+
+function setPhoto(u){$('#ph').style.backgroundImage=u?`url("${u}")`:'';$('#ph').classList.toggle('on',!!u);document.querySelector('.band').classList.toggle('has',!!u);$('#phx').hidden=!u}
+async function loadHero(){
+  try{const r=await blobGet(S.hero||'hero');if(r){setPhoto(URL.createObjectURL(r.blob));return}}catch(e){}
+  try{setPhoto(localStorage.getItem(PK))}catch(e){setPhoto('')}
+}
+async function setHero(blob){
+  try{const k='h'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),old=S.hero||'hero';
+    await putBlob(k,{blob,name:'hero.jpg',type:'image/jpeg'});S.hero=k;save();if(old!==k)delPhoto(old);try{localStorage.removeItem(PK)}catch(e){}setPhoto(URL.createObjectURL(blob))}
+  catch(x){toast(t('pfail'))}
+}
+$('#pf').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const r=await prepFile(f);if(!r.type.startsWith('image/'))throw 0;await setHero(r.blob)}catch(x){toast(t('pfail'))}
+});
+$('#phx').addEventListener('click',()=>{setPhoto('');delPhoto(S.hero||'hero');S.hero='';save();try{localStorage.removeItem(PK)}catch(e){}});
+
+/* ---------- форма витрати ---------- */
+function attUi(x){
+  const has=pendAtt?true:(pendAtt===undefined&&!!(x&&x.att));
+  $('#attinfo').textContent=pendAtt?t('attnew')+pendAtt.name:(has?t('attcur')+'📎':'');
+  $('#attx').hidden=!has;
+}
+const fromC=a=>(a/100*FX()).toFixed(2).replace('.',',');
+const toC=v=>Math.round(parseFloat(String(v).replace(/\s/g,'').replace(',','.'))*100/FX());
+function openEd(id){
+  editId=id;armDel=false;pendAtt=undefined;
+  const x=id?S.r.find(r=>r.id===id):null;
+  $('#fatt').value='';$('#fattw').hidden=!window.indexedDB;
+  $('#fh').textContent=x?t('etitle'):t('ntitle');
+  $('#ft').value=x?x.t:'';
+  $('#fa').value=x?fromC(x.a):'';$('#fa').dataset.orig=$('#fa').value;
+  $('#fp').value=x?(x.p?'1':'0'):'1';
+  $('#fc').value=x?x.c:(flt.c||'fuel');
+  $('#fd').value=x?x.d:todayS();
+  $('#fk').value=x?(x.k||''):S.cur;
+  $('#fsh').value=x?x.sh:'';$('#fiv').value=x?x.iv:'';$('#fwr').value=x&&x.wr||'';
+  $('#far').value=x?(x.ar||''):'';
+  $('#fn').value=x?x.n:'';
+  $('#err').hidden=true;
+  attUi(x);
+  $('#del').hidden=!x;$('#del').textContent=t('del');
+  $('#ed').showModal();
+}
+$('#fatt').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{pendAtt=await prepFile(f)}catch(x){toast(x==='big'?t('attbig'):t('attfail'));e.target.value='';return}
+  attUi(editId?S.r.find(r=>r.id===editId):null);
+});
+$('#attx').addEventListener('click',()=>{pendAtt=null;$('#fatt').value='';$('#attinfo').textContent='';$('#attx').hidden=true});
+$('#add').addEventListener('click',()=>openEd(null));
+$('#cx').addEventListener('click',()=>$('#ed').close());
+$('#del').addEventListener('click',()=>{
+  if(!armDel){armDel=true;$('#del').textContent=t('delq');return}
+  const x=S.r.find(r=>r.id===editId);if(x&&x.att&&!S.r.some(r=>r.att===x.att&&r.id!==x.id))delPhoto(x.att);
+  S.r=S.r.filter(r=>r.id!==editId);save();$('#ed').close();render();
+});
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const ti=$('#ft').value.trim();let a=toC($('#fa').value);const old0=editId?S.r.find(r=>r.id===editId):null;if(old0&&$('#fa').value===$('#fa').dataset.orig)a=old0.a;
+  if(!ti||!Number.isFinite(a)||a<=0){$('#err').textContent=t('err');$('#err').hidden=false;return}
+  const old=editId?S.r.find(r=>r.id===editId):null;
+  let key=old?old.att||'':'';
+  try{
+    if((pendAtt===null||pendAtt)&&key){if(!S.r.some(r=>r.att===key&&r.id!==editId))delPhoto(key);key=''}
+    if(pendAtt){key='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await putBlob(key,pendAtt)}
+  }catch(x){toast(t('attno'));key=pendAtt?'':key}
+  const rec={c:$('#fc').value,t:ti,a,p:$('#fp').value==='1',n:$('#fn').value.trim(),ar:$('#far').value.trim(),d:$('#fd').value,k:parseInt($('#fk').value,10)||0,sh:$('#fsh').value.trim(),iv:$('#fiv').value.trim(),wr:num($('#fwr').value),att:key};
+  if(old){if(old.t!==rec.t){old.tf='';old.te=''}if(old.n!==rec.n){old.nf='';old.ne=''}Object.assign(old,rec)}
+  else S.r.push({id:S.nid++,tf:'',nf:'',te:'',ne:'',...rec});
+  save();$('#ed').close();render();
+});
+
+/* ---------- дані, CSV, резервна копія ---------- */
+function csvText(){
+  const cell=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[;,"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const cat=id=>{const c=CATS.find(c=>c[0]===id);return c?cn(c):id};
+  const lines=[t('csvh')].concat(CATS.flatMap(c=>sortRows(S.r.filter(x=>x.c===c[0]))).map(x=>[x.d,cat(x.c),T0(x),(x.a/100*FX()).toFixed(2).replace('.',L==='en'?'.':','),x.p?t('f_paid'):t('f_plan'),x.sh,x.iv,x.wr||'',x.ar,x.k||'',N0(x)]));
+  return lines.map(r=>r.map(cell).join(L==='en'?',':';')).join('\r\n');
+}
+$('#csv').addEventListener('click',()=>{dlFile(`passatik-${todayS()}.csv`,'text/csv;charset=utf-8',csvText(),true);toast(t('csvok'))});
+$('#data').addEventListener('click',()=>{
+  armReset=false;$('#reset').textContent=t('reset');$('#derr').hidden=true;
+  $('#json').value=JSON.stringify(S);$('#dd').showModal();$('#json').select();
+});
+$('#dl').addEventListener('click',()=>{dlFile(`passatik-backup-${todayS()}.json`,'application/json',JSON.stringify(S));markBackup();toast(t('jsonok'))});
+$('#cpj').addEventListener('click',()=>{copy(JSON.stringify(S),t('jsonok'));markBackup()});
+$('#dx').addEventListener('click',()=>$('#dd').close());
+$('#imp').addEventListener('click',()=>{
+  try{
+    const d=JSON.parse($('#json').value);
+    if(!d||!Array.isArray(d.r)||!d.r.every(x=>x&&typeof x.t==='string'&&Number.isFinite(x.a)&&CATS.some(c=>c[0]===x.c)))throw 0;
+    S=norm(d,S);
+    save();odo(S.cur,false);oil();render();$('#dd').close();
+  }catch(e){$('#derr').textContent=t('derr');$('#derr').hidden=false}
+});
+$('#impfl').setAttribute('for','impf');
+$('#impf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{$('#json').value=await f.text();$('#imp').click()}catch(x){$('#derr').textContent=t('derr');$('#derr').hidden=false}});
+$('#reset').addEventListener('click',()=>{
+  if(!armReset){armReset=true;$('#reset').textContent=t('resetq');return}
+  S=fresh();save();idbClr().catch(()=>{});odo(S.cur,false);oil();render();$('#dd').close();
+});
+$('#bkgo').addEventListener('click',()=>$('#data').click());
+$('#bkx').addEventListener('click',()=>{S.snooze=Date.now()+7*864e5;save();bkCheck()});
+
+let gcat='',curG=null,armG=false;
+async function showGal(cat,k){
+  const g=(S.gal[cat]||[]).find(x=>x.k===k);if(!g)return;
+  let u='';try{u=await thUrl(k)}catch(e){}if(!u){toast(t('attlost'));return}
+  curG={cat,k};armG=false;
+  $('#pvimg').src=u;$('#pvimg').alt=gcap(g);$('#pvcap').textContent=gcap(g);
+  $('#pvrm').hidden=false;$('#pvrm').textContent=t('del');$('#pvbg').hidden=cat!=='car';
+  $('#pvdl').onclick=async()=>{const r=await blobGet(k);if(r)dlFile((g.c||'photo').slice(0,40)+'.jpg','image/jpeg',r.blob)};
+  $('#pv').showModal();
+}
+$('#pvrm').addEventListener('click',()=>{
+  if(!curG)return;
+  if(!armG){armG=true;$('#pvrm').textContent=t('delq');return}
+  const{cat,k}=curG;S.gal[cat]=(S.gal[cat]||[]).filter(x=>x.k!==k);urlC.delete(k);delPhoto(k);save();$('#pv').close();render();
+});
+$('#pvbg').addEventListener('click',async()=>{if(!curG)return;const r=await blobGet(curG.k).catch(()=>null);if(r){await setHero(r.blob);$('#pv').close();toast(t('gal_bgok'))}});
+$('#pv').addEventListener('close',()=>{curG=null;$('#pvbg').hidden=true;$('#pvrm').hidden=true;$('#pvcap').textContent=''});
+function openGd(cat){gcat=cat;$('#gfile').value='';$('#gcapi').value='';$('#gerr').hidden=true;$('#gd').showModal()}
+$('#gcx').addEventListener('click',()=>$('#gd').close());
+$('#gf2').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=$('#gfile').files[0];if(!f)return;
+  try{const r=await prepFile(f);if(!r.type.startsWith('image/'))throw 0;
+    const k='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await putBlob(k,r);
+    (S.gal[gcat]=S.gal[gcat]||[]).push({k,c:$('#gcapi').value.trim()||r.name,cf:''});save();open.add(gcat);$('#gd').close();render();
+  }catch(x){$('#gerr').textContent=x==='big'?t('attbig'):t('gerr');$('#gerr').hidden=false}
+});
+let planId=null,armP=false;
+$('#plans').addEventListener('click',e=>{
+  const pe=e.target.closest('[data-pe]'),pt=e.target.closest('[data-pt]');
+  if(pe)openPd(Number(pe.dataset.pe));
+  else if(pt){const p=S.plan.find(x=>x.id===Number(pt.dataset.pt));if(!p)return;
+    if(!p.a){toast(t('pl_tologno'));openPd(p.id);return}
+    S.r.push({id:S.nid++,tf:p.tf,nf:'',te:p.te,ne:'',c:p.c,t:p.t,a:p.a,p:false,n:p.n,ar:'',d:p.d,k:p.k,sh:'',iv:'',wr:0,att:''});
+    p.done=true;save();render();toast(t('pl_tologok')+ptitle(p))}
+});
+$('#plans').addEventListener('change',e=>{const c=e.target.closest('[data-pd]');if(c){const p=S.plan.find(x=>x.id===Number(c.dataset.pd));if(p){p.done=c.checked;save();renderPlans()}}});
+$('#pladd').addEventListener('click',()=>openPd(null));
+function openPd(id){
+  planId=id;armP=false;const p=id?S.plan.find(x=>x.id===id):null;
+  $('#pdh').textContent=p?t('pl_edit'):t('pl_new');
+  $('#pdt').value=p?p.t:'';$('#pda').value=p&&p.a?fromC(p.a):'';$('#pda').dataset.orig=$('#pda').value;$('#pdp').value=p?p.pri:2;$('#pdc').value=p?p.c:'eng';
+  $('#pdk').value=p&&p.k||'';$('#pdd').value=p?p.d:'';$('#pdn').value=p?p.n:'';
+  $('#pderr').hidden=true;$('#pddel').hidden=!p;$('#pddel').textContent=t('del');$('#pd').showModal();
+}
+$('#pdx').addEventListener('click',()=>$('#pd').close());
+$('#pddel').addEventListener('click',()=>{if(!armP){armP=true;$('#pddel').textContent=t('delq');return}S.plan=S.plan.filter(x=>x.id!==planId);save();$('#pd').close();renderPlans()});
+$('#pf2').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ti=$('#pdt').value.trim();if(!ti){$('#pderr').textContent=t('pl_err');$('#pderr').hidden=false;return}
+  const old=planId?S.plan.find(x=>x.id===planId):null;
+  let a=$('#pda').value.trim()?toC($('#pda').value):0;if(!Number.isFinite(a)||a<0)a=0;
+  if(old&&$('#pda').value===$('#pda').dataset.orig)a=old.a;
+  const rec={t:ti,a,c:$('#pdc').value,pri:+$('#pdp').value,k:num($('#pdk').value),d:$('#pdd').value,n:$('#pdn').value.trim()};
+  if(old){if(old.t!==rec.t){old.tf='';old.te=''}Object.assign(old,rec)}else S.plan.push({id:S.npid++,tf:'',te:'',done:false,...rec});
+  save();$('#pd').close();renderPlans();
+});
+let TAB='l';try{TAB=localStorage.getItem('pasatik-tab')||'l'}catch(e){}
+function setTab(n){
+  if(!['l','p','g'].includes(n))n='l';TAB=n;try{localStorage.setItem('pasatik-tab',n)}catch(e){}
+  ['l','p','g'].forEach(k=>{$('#tab-'+k).hidden=k!==n});
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===n));
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
+$('#tab-g').addEventListener('click',e=>{const gv=e.target.closest('[data-gv]'),ga=e.target.closest('[data-ga]');if(gv)showGal(gv.dataset.gc,gv.dataset.gv);else if(ga)openGd(ga.dataset.ga)});
+Object.assign(T.ua,{impf:'Імпорт з файлу'});Object.assign(T.fr,{impf:'Importer un fichier'});Object.assign(T.en,{impf:'Import from file'});
+Object.assign(T.ua,{d_text:'Збережи файл-копію (він піде в «Файли» або надішли собі). Щоб відновити журнал, натисни «Імпорт з файлу» й обери цей файл. Фото й фактури в копію не входять.'});
+Object.assign(T.fr,{d_text:'Enregistre le fichier de copie. Pour restaurer le journal, appuie sur « Importer un fichier » et choisis ce fichier. Les photos et factures ne sont pas incluses.'});
+Object.assign(T.en,{d_text:'Save the backup file. To restore the journal, tap “Import from file” and pick it. Photos and invoices are not included.'});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+applyLang();setTab(TAB);odo(S.cur,true);loadHero();render();
+</script>
+</body>
+</html>
