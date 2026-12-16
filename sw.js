@@ -1,5 +1,5 @@
 /* Пассатік: офлайн-кеш. Змінюй VERSION при кожному релізі, щоб оновити кеш. */
-const VERSION = 'passatik-v9-0';
+const VERSION = 'passatik-v10-0';
 const CORE = ['./', 'index.html', 'manifest.json', 'icons/logo.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'fonts/manrope-cyrillic-wght-normal.woff2', 'fonts/manrope-latin-wght-normal.woff2', 'fonts/jetbrains-mono-cyrillic-wght-normal.woff2', 'fonts/jetbrains-mono-latin-wght-normal.woff2'];
 
 self.addEventListener('install', e => {
@@ -12,6 +12,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin !== location.origin) return; // курс валют та інше зовнішнє: завжди напряму, без кешу
   // сторінка: спершу мережа (щоб оновлення приходили при відкритті), без мережі: кеш
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put('index.html', cp)); return r; })
